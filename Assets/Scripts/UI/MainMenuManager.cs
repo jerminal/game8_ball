@@ -1,0 +1,208 @@
+﻿using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.UI;
+using UnityEngine.SceneManagement;
+using TMPro;
+using DanielLochner.Assets.SimpleScrollSnap;
+
+public class BuyButtonEvent : UnityEvent<CarItem> { }
+
+public class MainMenuManager : MonoBehaviour
+{
+    [SerializeField] private GameObject m_mainPool;
+    [SerializeField] private GameObject m_firstScreen;
+    [SerializeField] private GameObject m_secondScreen;
+    [SerializeField] private GameObject m_chooseLevelScreen;
+    [SerializeField] private GameObject m_settingButtonGroup;
+    [SerializeField] private TMP_Text m_currencyText;
+    [SerializeField] private TMP_Text m_playerNameText;//del
+    [SerializeField] private GameObject m_playerNamePopUp;
+    [SerializeField] private TMP_InputField m_inputField;
+    [SerializeField] private Image m_currentCarImage;
+    [SerializeField] private TMP_Text m_currentCarName;
+    [SerializeField] private GameObject m_scrollSnapContent;
+    [SerializeField] private GameObject m_scrollSnapItemPrefab;
+    [SerializeField] private Garage m_garage;
+    [SerializeField] private GameObject m_playButton2;
+    [SerializeField] private GameObject m_buyButton;
+    private TMP_Text m_buyButtonText;
+    [SerializeField] private GameObject m_moneyPopUp;
+    [SerializeField] private SimpleScrollSnap m_simpleScrollSnap;
+    private int m_currentScrollSnapItemIndex;
+
+    public static BuyButtonEvent m_OnTryBuyCarItem = new BuyButtonEvent();
+
+    public static string PlayerName
+    {
+        get
+        {
+            return PlayerPrefs.GetString("PlayerName", "Player#1234");
+        }
+        set
+        {
+            if (string.IsNullOrWhiteSpace(value))
+            {
+                PlayerPrefs.SetString("PlayerName", "Player#1234");
+            }
+            else
+            {
+                PlayerPrefs.SetString("PlayerName", value);
+            }            
+        }
+    }    
+
+    void Start()
+    {
+        m_buyButtonText = m_buyButton.GetComponentInChildren<TMP_Text>();
+
+        SetCurrencyCounter(Wallet.Currency);
+        SetPlayerNameText();
+        
+        m_currentCarImage.sprite = m_garage.GetPlayerCarItem().m_bigIcon;
+
+        FillScrollSnapContent();
+        m_simpleScrollSnap.enabled = true;
+
+        Wallet.m_OnCurrencyCountChange.AddListener(SetCurrencyCounter);
+        m_simpleScrollSnap.onNearestPanelChanged.AddListener(SetUIElementsForCurrentCarItem);
+        Buyer.m_OnSuccessfulPurchase.AddListener(delegate { SetUIElementsForCurrentCarItem(m_currentScrollSnapItemIndex); });
+        Buyer.m_OnUnSuccessfulPurchase.AddListener(SetMoneyPopUp);
+    }
+
+    private void OnDestroy()
+    {
+        Wallet.m_OnCurrencyCountChange.RemoveListener(SetCurrencyCounter);
+        m_simpleScrollSnap.onNearestPanelChanged.RemoveListener(SetUIElementsForCurrentCarItem);
+        Buyer.m_OnSuccessfulPurchase.RemoveListener(delegate { SetUIElementsForCurrentCarItem(m_currentScrollSnapItemIndex); });
+        Buyer.m_OnUnSuccessfulPurchase.RemoveListener(SetMoneyPopUp);
+    }
+
+    private void SetCurrencyCounter(int countOfCurrency)
+    {
+        m_currencyText.text = countOfCurrency.ToString();
+    }
+
+    public void SettingsButton()
+    {
+        m_settingButtonGroup.SetActive(!m_settingButtonGroup.activeSelf);
+    }
+
+    public void ChangePlayerNameButton()
+    {
+        m_playerNamePopUp.SetActive(true);
+        m_inputField.enabled = true;
+        m_inputField.ActivateInputField();
+    }
+
+    private void SetPlayerNameText()
+    {
+        m_inputField.text = PlayerName;
+    }
+
+    public void SetPlayerName(string name)
+    {
+        PlayerName = name;
+        m_inputField.enabled = false;
+        m_playerNamePopUp.SetActive(false);
+    }
+
+    public void BackButton()
+    {
+        m_secondScreen.SetActive(false);
+        m_firstScreen.SetActive(true);
+    }    
+
+    public void PlayButton1()
+    {
+        m_firstScreen.SetActive(false);
+        m_secondScreen.SetActive(true);
+    }
+
+    public void PlayButton2()
+    {
+        m_garage.PlayerCurrentCarItemIndex = m_currentScrollSnapItemIndex;
+
+        LevelManager.Instance.LoadTargetLevel();
+    }
+
+    public void ChooseLevelButton()
+    {
+        m_mainPool.SetActive(false);
+        m_chooseLevelScreen.SetActive(true);
+    }
+
+    public void SetTargetLevelNumberButton()
+    {
+        m_chooseLevelScreen.SetActive(false);
+        m_mainPool.SetActive(true);
+        m_firstScreen.SetActive(false);
+        m_secondScreen.SetActive(true);
+    }
+
+    private void FillScrollSnapContent()
+    {
+        int count = m_garage.GetTotalCountOfCars();
+        //int playerIndex = m_garage.PlayerCurrentCarItemIndex;
+        GameObject m_currentItem;
+
+        for (int i = 0; i < count; i++)
+        {            
+            m_currentItem = Instantiate(m_scrollSnapItemPrefab, m_scrollSnapContent.transform);
+            m_currentItem.GetComponent<Image>().sprite = m_garage.m_carItems[i].m_bigIcon;
+            //m_currentItem.GetComponentInChildren<TMP_Text>().text = m_garage.m_carItems[i].GetPrice().ToString();
+        }
+    }
+
+    private void SetUIElementsForCurrentCarItem(int carItemIndex)
+    {
+        m_currentScrollSnapItemIndex = carItemIndex;
+
+        m_currentCarName.text = m_garage.m_carItems[carItemIndex].m_name;
+        m_currentCarImage.sprite = m_garage.m_carItems[carItemIndex].m_bigIcon;
+        m_playButton2.SetActive(m_garage.m_carItems[carItemIndex].PlayerAccessibility);
+        m_buyButtonText.text = m_garage.m_carItems[carItemIndex].GetPrice().ToString();
+        m_buyButton.SetActive(!m_garage.m_carItems[carItemIndex].PlayerAccessibility);
+    }
+
+    public void BuyButton()
+    {
+        m_OnTryBuyCarItem.Invoke(m_garage.m_carItems[m_currentScrollSnapItemIndex]);
+    }
+
+    private void SetMoneyPopUp()
+    {
+        m_moneyPopUp.SetActive(true);
+    }
+
+    public int DetermineIndexOfMostExpensiveCarItemFromAffordable()
+    {
+        int index = 0;
+        int price = 0;
+
+        for (int i = 0; i < m_garage.m_carItems.Length; i++)
+        {
+            if (m_garage.m_carItems[i].GetPrice() > price
+                && !m_garage.m_carItems[i].PlayerAccessibility
+                && m_garage.m_carItems[i].GetPrice() <= Wallet.Currency)
+            {
+                price = m_garage.m_carItems[i].GetPrice();
+                index = i;
+            }
+        }
+
+        return index != 0 ? index : m_garage.PlayerCurrentCarItemIndex;
+    }
+
+    //private void SetScrollSnapContentInMostExpensiveCarItemPosition()
+    //{
+    //    int index = DetermineMostExpensiveFromInaccessibleCarItemIndex();
+    //    RectTransform rectTransform = m_scrollSnapContent.GetComponent<RectTransform>();
+    //    Vector3 position = rectTransform.localPosition;
+    //    float itemWidth = rectTransform.rect.width / m_garage.m_carItems.Length;
+                
+    //    position.x = - itemWidth * index + itemWidth;
+    //    rectTransform.localPosition = position;
+    //}
+}

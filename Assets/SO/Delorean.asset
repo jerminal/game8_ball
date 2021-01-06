@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f26df6c32eaba64a86fde28868d50a6, type: 3}
+  m_Name: Delorean
+  m_EditorClassIdentifier: 
+  m_name: Delorean
+  m_prefab: {fileID: 2156579877243627800, guid: 26ff1bb779805d04084a340000c38d4c,
+    type: 3}
+  m_bigIcon: {fileID: 21300000, guid: 1d2c8e7acd3878b42853579623293480, type: 3}
+  m_smallIcon: {fileID: 0}
+  m_price: 10
+  m_isDefaultItem: 0

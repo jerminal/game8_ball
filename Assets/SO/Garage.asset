@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c08f2191dcdd7e4d95477193fa42b29, type: 3}
+  m_Name: Garage
+  m_EditorClassIdentifier: 
+  m_carItems:
+  - {fileID: 11400000, guid: 6ae54497d5c800e448dcba96f030a9e4, type: 2}
+  - {fileID: 11400000, guid: 66f27ccf7087c574c8bda2658a4ea329, type: 2}
+  - {fileID: 11400000, guid: 28a07cc02cec8dc44a47274a390d5727, type: 2}
+  - {fileID: 11400000, guid: 2aade83159c08914f8899fa73795cffe, type: 2}
+  - {fileID: 11400000, guid: b0157807609bfda41ad85d5f97a9b42a, type: 2}
+  - {fileID: 11400000, guid: cc8862a89bc56274c895ec007d8151d3, type: 2}
+  - {fileID: 11400000, guid: 778e66a8f70304e49a9b5e9e00cdc922, type: 2}
+  - {fileID: 11400000, guid: d4e1eaf0caff0d14b90a0b3a45c27685, type: 2}
+  m_playerDefaultCarItemIndex: 0

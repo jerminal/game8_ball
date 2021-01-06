@@ -1,0 +1,122 @@
+﻿using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.SceneManagement;
+using TMPro;
+using UnityEngine.UI;
+
+public class UIManager : MonoBehaviour
+{
+    [SerializeField] private GameObject m_lossScreen;
+    [SerializeField] private GameObject m_winScreen;
+    [SerializeField] private GameObject m_pauseScreen;
+    
+    [SerializeField] private GameObject m_tapArea;
+
+    [SerializeField] private TMP_Text m_currencyCounterText;
+    [SerializeField] private TMP_Text m_levelCompletedText;
+    [SerializeField] private TMP_Text m_rewardedText;
+
+    private LevelController m_levelController;
+
+    //public static UnityEvent m_OnHelpButtonClick = new UnityEvent();
+
+    private void Start()
+    {
+        m_levelController = FindObjectOfType<LevelController>();
+
+        SetCurrencyCounter(Wallet.Currency);
+
+        Wallet.m_OnCurrencyCountChange.AddListener(SetCurrencyCounter);
+        GameController.Instance.m_OnGameEnd.AddListener(ShowEndOfGame);
+    }
+
+    private void OnDestroy()
+    {
+        Wallet.m_OnCurrencyCountChange.RemoveListener(SetCurrencyCounter);
+        GameController.Instance.m_OnGameEnd.RemoveListener(ShowEndOfGame);
+    }
+
+    private void ShowEndOfGame(bool isWin)
+    {
+        m_tapArea.SetActive(false);
+
+        if (isWin)
+        {
+            SetLevelCompletedText();
+            SetRewardText();
+
+            m_winScreen.SetActive(true);
+        }
+        else
+        {
+            m_lossScreen.SetActive(true);
+        }
+    }
+
+    private void SetCurrencyCounter(int countOfCurrency)
+    {
+        m_currencyCounterText.text = countOfCurrency.ToString();
+    }
+
+    private void SetLevelCompletedText()
+    {
+        m_levelCompletedText.text = "LEVEL " + LevelManager.Instance.GetCurrentLevelNumber() + " COMPLETED";
+    }
+
+    private void SetRewardText()
+    {
+        m_rewardedText.text = "REWARD: " + m_levelController.CalculateReward().ToString();
+    }
+
+    //public void StartGameplay()
+    //{
+    //    m_startBtn.gameObject.SetActive(false);
+    //    m_tapArea.SetActive(true);
+
+    //    m_startGameMenu.SetActive(false);
+        
+    //    GameController.Instance.StartGameplay();
+    //}
+
+    public void RestartLevelButton()
+    {
+        GameController.Instance.SetPause(false);
+
+        LevelManager.Instance.RestartCurrentLevel();
+    }
+
+    public void LoadMainMenuButton()
+    {
+        GameController.Instance.SetPause(false);
+
+        LevelManager.Instance.LoadMainMenu();
+    }
+
+    public void NextLevelButton()
+    {
+        GameController.Instance.SetPause(false);
+
+        LevelManager.Instance.LoadTargetLevel();
+    }
+
+    public void PauseButton()
+    {
+        GameController.Instance.SetPause(true);
+
+        m_pauseScreen.SetActive(true);
+    }
+
+    public void ResumeButton()
+    {
+        GameController.Instance.SetPause(false);
+
+        m_pauseScreen.SetActive(false);
+    }
+
+    //public void HelpButton()//temp
+    //{
+    //    m_OnHelpButtonClick.Invoke();
+    //}
+}
