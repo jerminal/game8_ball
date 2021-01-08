@@ -32,11 +32,11 @@ public class UIManager : MonoBehaviour
         GameController.Instance.m_OnGameEnd.AddListener(ShowEndOfGame);
     }
 
-    private void OnDestroy()
-    {
-        Wallet.m_OnCurrencyCountChange.RemoveListener(SetCurrencyCounter);
-        GameController.Instance.m_OnGameEnd.RemoveListener(ShowEndOfGame);
-    }
+    //private void OnDestroy()//temp
+    //{
+    //    Wallet.m_OnCurrencyCountChange.RemoveListener(SetCurrencyCounter);
+    //    GameController.Instance.m_OnGameEnd.RemoveListener(ShowEndOfGame);
+    //}
 
     private void ShowEndOfGame(bool isWin)
     {
