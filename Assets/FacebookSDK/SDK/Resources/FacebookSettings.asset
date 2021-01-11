@@ -16,9 +16,9 @@ MonoBehaviour:
   clientTokens:
   - 
   appIds:
-  - 402469044168406
+  - 111111111111111
   appLabels:
-  - Happy racing
+  - Ball
   cookie: 1
   logging: 1
   status: 1
