@@ -36,6 +36,11 @@ public class DynamicJoystick : Joystick
             Vector2 difference = normalised * (magnitude - moveThreshold) * radius;
             background.anchoredPosition += difference;
         }
+        if (normalised.y < 0)
+        {
+            Vector2 difference = Vector2.up * (normalised * magnitude).y * radius.y;
+            background.anchoredPosition += difference;
+        }
         base.HandleInput(magnitude, normalised, radius, cam);
     }
 }
