@@ -22,15 +22,15 @@ public class UIManager : MonoBehaviour
 
     //public static UnityEvent m_OnHelpButtonClick = new UnityEvent();
 
-    private void Start()
-    {
-        m_levelController = FindObjectOfType<LevelController>();
+    //private void Start()
+    //{
+    //    m_levelController = FindObjectOfType<LevelController>();
 
-        SetCurrencyCounter(Wallet.Currency);
+    //    SetCurrencyCounter(Wallet.Currency);
 
-        Wallet.m_OnCurrencyCountChange.AddListener(SetCurrencyCounter);
-        GameController.Instance.m_OnGameEnd.AddListener(ShowEndOfGame);
-    }
+    //    Wallet.m_OnCurrencyCountChange.AddListener(SetCurrencyCounter);
+    //    GameController.Instance.m_OnGameEnd.AddListener(ShowEndOfGame);
+    //}
 
     //private void OnDestroy()//temp
     //{
@@ -119,4 +119,9 @@ public class UIManager : MonoBehaviour
     //{
     //    m_OnHelpButtonClick.Invoke();
     //}
+
+    public void ReloadTemp()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
 }
