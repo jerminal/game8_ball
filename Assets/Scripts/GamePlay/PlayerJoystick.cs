@@ -7,7 +7,8 @@ public class PlayerJoystick : MonoBehaviour
     [SerializeField] private float m_maxForce;
     private DynamicJoystick m_dynamicJoystick;
     private Camera m_camera;
-    private Rigidbody m_rb;    
+    private Rigidbody m_rb;
+    [SerializeField] private AnimationCurve m_forceCurve;
 
     private void Start()
     {
@@ -22,6 +23,6 @@ public class PlayerJoystick : MonoBehaviour
         Vector3 cameraRightInHorizontalPlane = - Vector3.Cross(cameraForwardInHorizontalPlane, Vector3.up).normalized;
 
         Vector3 direction = cameraForwardInHorizontalPlane * m_dynamicJoystick.Vertical + cameraRightInHorizontalPlane * m_dynamicJoystick.Horizontal;
-        m_rb.AddForce(direction * m_maxForce * Time.fixedDeltaTime, ForceMode.Acceleration);
+        m_rb.AddForce(direction.normalized * m_forceCurve.Evaluate(direction.magnitude) * m_maxForce * Time.fixedDeltaTime, ForceMode.Acceleration);
     }
 }
