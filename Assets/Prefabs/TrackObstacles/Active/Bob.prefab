@@ -106,6 +106,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2861743778195273727}
+  - component: {fileID: 1623459026975675102}
   m_Layer: 0
   m_Name: Axis
   m_TagString: Untagged
@@ -130,6 +131,44 @@ Transform:
   m_Father: {fileID: 4245185558418474}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1623459026975675102
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4128977132815030223}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e38027c7ad1bb84686321d06f709c4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_maxDeflectionAngle: 41
+  m_speed: 75
+  m_speedCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: -0.09811312
+      outSlope: -0.09811312
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.12740384
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: -3.4387102
+      outSlope: -3.4387102
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.07451922
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &4807847761996052030
 GameObject:
   m_ObjectHideFlags: 0

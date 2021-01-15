@@ -34,7 +34,7 @@ public class Bob : MonoBehaviour
 
     private void FixedUpdate()
     {
-        m_currentDeflectionAngle = Vector3.Angle(-Vector3.up, transform.forward);
+        m_currentDeflectionAngle = Vector3.Angle(Vector3.up, transform.up);
 
         transform.Rotate(transform.right, m_rotation * (m_speedCurve.Evaluate(m_currentDeflectionAngle / m_maxDeflectionAngle) + 0.05f));//?
 

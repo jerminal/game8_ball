@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 33089766862222774}
   - component: {fileID: 23932831761964442}
   - component: {fileID: -2868565342873559912}
+  - component: {fileID: 1830236569638262879}
   m_Layer: 0
   m_Name: RotatingPlatform
   m_TagString: Untagged
@@ -95,3 +96,18 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300014, guid: e29fc33c274debe42996556646733914, type: 3}
+--- !u!114 &1830236569638262879
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1417627068690956}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34d1cb503a1b0ce489b13a0b6b4c2bec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_axis: 1
+  m_speed: 50
+  m_directionSwitcher: 0
