@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 6
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Ocean Daylight
+  m_Shader: {fileID: 4800000, guid: 2306651e5f8f52a478db474477531f82, type: 3}
+  m_ShaderKeywords: _EMISSION
+  m_LightmapFlags: 1
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs: []
+    m_Floats:
+    - _SeaChoppy: 2.9
+    - _SeaFreq: 0.56
+    - _SeaHeight: 0.133
+    - _SeaSpeed: 0.42
+    m_Colors:
+    - _SkyColor: {r: 0.84313726, g: 0.9376604, b: 1, a: 1}
+    - _WaterColor: {r: 0.08235294, g: 0.16078427, b: 0.16078432, a: 1}
