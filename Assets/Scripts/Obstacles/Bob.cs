@@ -36,7 +36,7 @@ public class Bob : MonoBehaviour
     {
         m_currentDeflectionAngle = Vector3.Angle(Vector3.up, transform.up);
 
-        transform.Rotate(transform.right, m_rotation * (m_speedCurve.Evaluate(m_currentDeflectionAngle / m_maxDeflectionAngle) + 0.05f));//?
+        transform.Rotate(Vector3.right, m_rotation * (m_speedCurve.Evaluate(m_currentDeflectionAngle / m_maxDeflectionAngle) + 0.05f));//?
 
         if (m_currentDeflectionAngle > m_maxDeflectionAngle && !m_switchFlag)
         {

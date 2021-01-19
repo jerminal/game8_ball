@@ -18,13 +18,13 @@ public class Mover : MonoBehaviour
         switch (m_axis)
         {
             case Axis.X:
-                m_motionAxis = Vector3.right;
+                m_motionAxis = transform.right;
                 break;
             case Axis.Y:
-                m_motionAxis = Vector3.up;
+                m_motionAxis = transform.up;
                 break;
             case Axis.Z:
-                m_motionAxis = Vector3.forward;
+                m_motionAxis = transform.forward;
                 break;
             default:
                 break;
