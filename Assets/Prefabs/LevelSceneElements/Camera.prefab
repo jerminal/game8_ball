@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3556933329957503100}
   - component: {fileID: 3556933329957503075}
+  - component: {fileID: 2539671176726190250}
   m_Layer: 0
   m_Name: CM vcam1
   m_TagString: Untagged
@@ -67,6 +68,19 @@ MonoBehaviour:
         m_Calls: []
   m_LegacyBlendHint: 0
   m_ComponentOwner: {fileID: 3556933330311419377}
+--- !u!114 &2539671176726190250
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3556933329957503101}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c617f4293e1dafa498f905f258b00550, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_multiplierForCameraReaction: 8
 --- !u!1 &3556933330111294579
 GameObject:
   m_ObjectHideFlags: 0
@@ -93,7 +107,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3556933330111294579}
-  m_LocalRotation: {x: 0.20149404, y: 3.0481442e-10, z: -0.0000000014817735, w: 0.97948974}
+  m_LocalRotation: {x: 0.20149404, y: -0.000000017691702, z: 0.00000008592904, w: 0.97948974}
   m_LocalPosition: {x: 0, y: 4.15, z: -9.66}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
