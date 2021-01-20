@@ -5,27 +5,29 @@ using Cinemachine;
 
 public class CameraController : MonoBehaviour
 {
-    [SerializeField] private float m_multiplier;
-    [SerializeField] private float m_lerpSpeed;
+    [SerializeField] private float m_multiplierForCameraReaction;
     private CinemachineVirtualCamera m_virtualCamera;
-    private Rigidbody2D m_playerRigidbody2D;
-    private float m_initialCameraSize;
-    private float m_targetCameraSize;
+    private CinemachineOrbitalTransposer m_cinemachineOrbitalTransposer;
+    private Transform m_playerTransform;
+    private Rigidbody m_playerRigidbody;
 
     private void Start()
     {
         m_virtualCamera = GetComponent<CinemachineVirtualCamera>();
-        m_initialCameraSize = m_virtualCamera.m_Lens.OrthographicSize;
+        m_cinemachineOrbitalTransposer = m_virtualCamera.GetCinemachineComponent<CinemachineOrbitalTransposer>();
 
-        var player = GameObject.FindGameObjectWithTag("Player");
-        m_virtualCamera.Follow = player.transform;
-        m_playerRigidbody2D = player.GetComponent<Rigidbody2D>();
+        m_playerTransform = GameObject.FindGameObjectWithTag("Player").transform;
+        m_playerRigidbody = m_playerTransform.GetComponent<Rigidbody>();
+
+        m_virtualCamera.Follow = m_playerTransform;
+        m_virtualCamera.LookAt = m_playerTransform;
     }
 
-    private void Update()
+    private void FixedUpdate()
     {
-        m_targetCameraSize = m_initialCameraSize * (1 + m_playerRigidbody2D.velocity.magnitude * m_multiplier);
+        m_cinemachineOrbitalTransposer.m_RecenterToTargetHeading.m_RecenteringTime =
+            m_multiplierForCameraReaction / Mathf.Clamp(m_playerRigidbody.velocity.magnitude, 0.00001f, 10f);
 
-        m_virtualCamera.m_Lens.OrthographicSize = Mathf.Lerp(m_virtualCamera.m_Lens.OrthographicSize, m_targetCameraSize, m_lerpSpeed);
+        //Debug.Log(m_playerRigidbody.velocity.magnitude);
     }
 }
