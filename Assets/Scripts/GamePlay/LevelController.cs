@@ -17,6 +17,9 @@ public class LevelController : MonoBehaviour
     private int m_counterOfCollectedCoins;
     private Rigidbody m_playerRigidbody;
 
+    private CinemachineVirtualCamera m_virtualCamera;
+    private CinemachineOrbitalTransposer m_cinemachineOrbitalTransposer;
+
     public int CounterOfCollectedCoins
     {
         get
@@ -45,6 +48,9 @@ public class LevelController : MonoBehaviour
         m_levelCountOfCoins = GameObject.FindGameObjectsWithTag("Coin").Length;
         Wallet.Currency = 0;
 
+        m_virtualCamera = FindObjectOfType<CinemachineVirtualCamera>();
+        m_cinemachineOrbitalTransposer = m_virtualCamera.GetCinemachineComponent<CinemachineOrbitalTransposer>();
+
         //AnalyticsManager.Instance.LogEventWithPropertyInt("LevelStart", "Number", LevelManager.Instance.GetCurrentLevelNumber());
 
         GameController.Instance.m_OnContinueGameplayAfterLosing.AddListener(SetPlayerPositionInCheckPoint);
@@ -60,7 +66,7 @@ public class LevelController : MonoBehaviour
     private void InstantiatePlayer()
     {
         //m_player = Instantiate(m_garage.GetPlayerCarItem().m_prefab);
-        m_player = Instantiate(m_playerPrefab, m_startPoint.position, Quaternion.identity);        
+        m_player = Instantiate(m_playerPrefab, m_startPoint.position, m_startPoint.rotation);
     }
 
     public void SetNewCheckPoint(Transform transform)
@@ -71,7 +77,11 @@ public class LevelController : MonoBehaviour
     private void SetPlayerPositionInCheckPoint()
     {
         m_player.transform.position = m_currentCheckPoint.position;
+        //m_player.transform.rotation = m_currentCheckPoint.rotation;
+
         m_playerRigidbody.velocity = Vector3.zero;
+
+        m_cinemachineOrbitalTransposer.m_XAxis.Value = m_currentCheckPoint.rotation.eulerAngles.y;
     }    
 
     private void CompleteLevel(bool isWin)
