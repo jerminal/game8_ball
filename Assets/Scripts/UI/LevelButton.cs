@@ -7,6 +7,7 @@ using TMPro;
 
 public class LevelButton : MonoBehaviour
 {
+    [SerializeField] private GameObject[] m_stars;
     private Button m_button;
     private int m_buttonNumber;
     private MainMenuManager m_mainMenuManager;
@@ -20,6 +21,8 @@ public class LevelButton : MonoBehaviour
 
         m_button.interactable = m_buttonNumber <= LevelManager.Instance.FrontLevelNumber;
 
+        SetStars();
+
         m_button.onClick.AddListener(SetTargetLevelNumber);
     }
 
@@ -28,10 +31,26 @@ public class LevelButton : MonoBehaviour
         m_button.onClick.RemoveListener(SetTargetLevelNumber);
     }
 
-    private void SetTargetLevelNumber()
+    private void SetTargetLevelNumber()//
     {
         LevelManager.Instance.TargetLevelNumber = m_buttonNumber;
+        LevelManager.Instance.LoadTargetLevel();
 
-        m_mainMenuManager.SetTargetLevelNumberButton();
+        //m_mainMenuManager.SetTargetLevelNumberButton();
+    }
+
+    private void SetStars()
+    {
+        if (!PlayerPrefs.HasKey("Level" + m_buttonNumber))
+        {
+            return;
+        }
+        else
+        {
+            for (int i = 0; i < m_stars.Length; i++)
+            {
+                m_stars[i].SetActive(i < PlayerPrefs.GetInt("Level" + m_buttonNumber));
+            }
+        }
     }
 }
