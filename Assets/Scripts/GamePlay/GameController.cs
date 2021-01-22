@@ -21,9 +21,7 @@ public class GameController : MonoBehaviour
         {
             Destroy(gameObject);
         }
-    }    
-
-    //public UIManager m_UIManager;//?
+    }
 
     [NonSerialized] public bool m_isPauseOn;
     [NonSerialized] public bool m_isGameEnd;
@@ -41,20 +39,18 @@ public class GameController : MonoBehaviour
     }
 
     //public static UnityEvent m_OnStartGameplay = new UnityEvent();
-    //public static UnityEvent m_OnContinueGameplay = new UnityEvent();
+    public UnityEvent m_OnContinueGameplayAfterLosing = new UnityEvent();
     public GameEvent m_OnGameEnd = new GameEvent();
 
     void Start()
     {
-        //m_isGameEnd = false;
-
-        m_OnGameEnd.AddListener(SetEndOfGame);
-
         if (FirstStart)
         {
             FirstStart = true;
             AnalyticsManager.Instance.LogEvent("AppInstall");
         }
+
+        m_OnGameEnd.AddListener(SetEndOfGame);
     }
 
     private void OnDestroy()
@@ -64,19 +60,16 @@ public class GameController : MonoBehaviour
 
     //public void StartGameplay()
     //{
-    //    SetPause(false);
-
     //    m_OnStartGameplay.Invoke();
     //}
 
-    //public void ContinueGameplay()
-    //{
-    //    SetPause(false);
+    public void ContinueGameplayAfterLosing()
+    {
+        SetPause(false);
+        m_isGameEnd = false;
 
-    //    m_OnContinueGameplay.Invoke();
-
-    //    m_isGameEnd = false;
-    //}
+        m_OnContinueGameplayAfterLosing.Invoke();
+    }
 
     public void SetPause(bool isPauseOn)
     {
@@ -99,8 +92,7 @@ public class GameController : MonoBehaviour
             return;
         }
 
+        SetPause(true);
         m_isGameEnd = true;
-
-        //SetPause(true);//?
-    }    
+    }
 }

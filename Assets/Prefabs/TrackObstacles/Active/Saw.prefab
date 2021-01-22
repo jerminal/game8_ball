@@ -29,6 +29,19 @@ MonoBehaviour:
   m_axis: 2
   m_speed: 150
   m_directionSwitcher: 0
+--- !u!114 &4537818118328682797
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4955081594533537924}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e09beb96659e9784b8adf7a263b37fcc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_force: 500
 --- !u!1 &8580636176154482387
 GameObject:
   m_ObjectHideFlags: 0
@@ -75,28 +88,37 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_axis: 0
   m_directionSwitcher: 0
-  m_distance: 3
-  m_speed: 2
+  m_distance: 2
+  m_speed: 25
   m_speedCurve:
     serializedVersion: 2
     m_Curve:
     - serializedVersion: 3
       time: 0
       value: 0
-      inSlope: 0
-      outSlope: 0
+      inSlope: 0.27008796
+      outSlope: 0.27008796
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
-      outWeight: 0
+      outWeight: 0.19452886
+    - serializedVersion: 3
+      time: 0.49943662
+      value: 0.049143184
+      inSlope: 0.00011074543
+      outSlope: 0.00011074543
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
     - serializedVersion: 3
       time: 1
-      value: 1
-      inSlope: 0
-      outSlope: 0
+      value: 0
+      inSlope: -0.30899197
+      outSlope: -0.30899197
       tangentMode: 0
       weightedMode: 0
-      inWeight: 0
+      inWeight: 0.1656643
       outWeight: 0
     m_PreInfinity: 2
     m_PostInfinity: 2
