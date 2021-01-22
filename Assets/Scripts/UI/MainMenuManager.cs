@@ -13,28 +13,28 @@ public class MainMenuManager : MonoBehaviour
 {
     [SerializeField] private GameObject m_mainPool;
     [SerializeField] private GameObject m_firstScreen;
-    [SerializeField] private GameObject m_secondScreen;
+    [SerializeField] private GameObject m_secondScreen;//
     [SerializeField] private GameObject m_chooseLevelScreen;
     [SerializeField] private GameObject m_settingButtonGroup;
-    [SerializeField] private TMP_Text m_currencyText;
+    [SerializeField] private TMP_Text m_currencyText;//
     [SerializeField] private TMP_Text m_playerNameText;//del
-    [SerializeField] private GameObject m_playerNamePopUp;
-    [SerializeField] private TMP_InputField m_inputField;
-    [SerializeField] private Image m_currentCarImage;
-    [SerializeField] private TMP_Text m_currentCarName;
-    [SerializeField] private GameObject m_scrollSnapContent;
-    [SerializeField] private GameObject m_scrollSnapItemPrefab;
-    [SerializeField] private Garage m_garage;
-    [SerializeField] private GameObject m_playButton2;
+    [SerializeField] private GameObject m_playerNamePopUp;//
+    [SerializeField] private TMP_InputField m_inputField;//
+    [SerializeField] private Image m_currentCarImage;//
+    [SerializeField] private TMP_Text m_currentCarName;//
+    [SerializeField] private GameObject m_scrollSnapContent;//
+    [SerializeField] private GameObject m_scrollSnapItemPrefab;//
+    [SerializeField] private Garage m_garage;//
+    [SerializeField] private GameObject m_playButton2;//
     [SerializeField] private GameObject m_buyButton;
-    private TMP_Text m_buyButtonText;
-    [SerializeField] private GameObject m_moneyPopUp;
-    [SerializeField] private SimpleScrollSnap m_simpleScrollSnap;
-    private int m_currentScrollSnapItemIndex;
+    private TMP_Text m_buyButtonText;//
+    [SerializeField] private GameObject m_moneyPopUp;//
+    [SerializeField] private SimpleScrollSnap m_simpleScrollSnap;//
+    private int m_currentScrollSnapItemIndex;//
 
-    public static BuyButtonEvent m_OnTryBuyCarItem = new BuyButtonEvent();
+    public static BuyButtonEvent m_OnTryBuyCarItem = new BuyButtonEvent();//
 
-    public static string PlayerName
+    public static string PlayerName//
     {
         get
         {
@@ -55,28 +55,28 @@ public class MainMenuManager : MonoBehaviour
 
     void Start()
     {
-        m_buyButtonText = m_buyButton.GetComponentInChildren<TMP_Text>();
+        //m_buyButtonText = m_buyButton.GetComponentInChildren<TMP_Text>();
 
-        SetCurrencyCounter(Wallet.Currency);
-        SetPlayerNameText();
+        //SetCurrencyCounter(Wallet.Currency);
+        //SetPlayerNameText();
         
-        m_currentCarImage.sprite = m_garage.GetPlayerCarItem().m_bigIcon;
+        //m_currentCarImage.sprite = m_garage.GetPlayerCarItem().m_bigIcon;
 
-        FillScrollSnapContent();
-        m_simpleScrollSnap.enabled = true;
+        //FillScrollSnapContent();
+        //m_simpleScrollSnap.enabled = true;
 
-        Wallet.m_OnCurrencyCountChange.AddListener(SetCurrencyCounter);
-        m_simpleScrollSnap.onNearestPanelChanged.AddListener(SetUIElementsForCurrentCarItem);
-        Buyer.m_OnSuccessfulPurchase.AddListener(delegate { SetUIElementsForCurrentCarItem(m_currentScrollSnapItemIndex); });
-        Buyer.m_OnUnSuccessfulPurchase.AddListener(SetMoneyPopUp);
+        //Wallet.m_OnCurrencyCountChange.AddListener(SetCurrencyCounter);
+        //m_simpleScrollSnap.onNearestPanelChanged.AddListener(SetUIElementsForCurrentCarItem);
+        //Buyer.m_OnSuccessfulPurchase.AddListener(delegate { SetUIElementsForCurrentCarItem(m_currentScrollSnapItemIndex); });
+        //Buyer.m_OnUnSuccessfulPurchase.AddListener(SetMoneyPopUp);
     }
 
     private void OnDestroy()
     {
-        Wallet.m_OnCurrencyCountChange.RemoveListener(SetCurrencyCounter);
-        m_simpleScrollSnap.onNearestPanelChanged.RemoveListener(SetUIElementsForCurrentCarItem);
-        Buyer.m_OnSuccessfulPurchase.RemoveListener(delegate { SetUIElementsForCurrentCarItem(m_currentScrollSnapItemIndex); });
-        Buyer.m_OnUnSuccessfulPurchase.RemoveListener(SetMoneyPopUp);
+        //Wallet.m_OnCurrencyCountChange.RemoveListener(SetCurrencyCounter);
+        //m_simpleScrollSnap.onNearestPanelChanged.RemoveListener(SetUIElementsForCurrentCarItem);
+        //Buyer.m_OnSuccessfulPurchase.RemoveListener(delegate { SetUIElementsForCurrentCarItem(m_currentScrollSnapItemIndex); });
+        //Buyer.m_OnUnSuccessfulPurchase.RemoveListener(SetMoneyPopUp);
     }
 
     private void SetCurrencyCounter(int countOfCurrency)
