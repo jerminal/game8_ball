@@ -19,7 +19,7 @@ public class Wallet : MonoBehaviour
         {
             PlayerPrefs.SetInt("Currency", value);
         }
-    }
+    }    
 
     public static void ChangeCurrencyCount(int addedCurrency)
     {

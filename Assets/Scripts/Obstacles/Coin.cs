@@ -1,0 +1,17 @@
+﻿using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class Coin : MonoBehaviour
+{
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            Wallet.ChangeCurrencyCount(1);
+            FindObjectOfType<LevelController>().CounterOfCollectedCoins++;
+
+            Destroy(transform.parent.gameObject);
+        }
+    }
+}

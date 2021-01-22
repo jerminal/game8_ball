@@ -6,6 +6,7 @@ TagManager:
   tags:
   - StartPoint
   - CheckPoint
+  - Coin
   layers:
   - Default
   - TransparentFX

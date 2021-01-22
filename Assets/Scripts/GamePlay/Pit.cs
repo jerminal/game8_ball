@@ -4,11 +4,11 @@ using UnityEngine;
 
 public class Pit : MonoBehaviour
 {
-    private void OnTriggerEnter2D(Collider2D collision)
+    private void OnTriggerEnter(Collider other)
     {
-        if (collision.CompareTag("Player"))
+        if (other.CompareTag("Player"))
         {
             GameController.Instance.m_OnGameEnd.Invoke(false);
         }
-    }
+    }    
 }

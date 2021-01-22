@@ -12,40 +12,43 @@ public class UIManager : MonoBehaviour
     [SerializeField] private GameObject m_winScreen;
     [SerializeField] private GameObject m_pauseScreen;
     
-    [SerializeField] private GameObject m_tapArea;
+    [SerializeField] private GameObject m_tapArea;//
 
     [SerializeField] private TMP_Text m_currencyCounterText;
     [SerializeField] private TMP_Text m_levelCompletedText;
-    [SerializeField] private TMP_Text m_rewardedText;
+    [SerializeField] private TMP_Text m_rewardedText;//
+
+    [SerializeField] private GameObject[] m_stars;
 
     private LevelController m_levelController;
 
     //public static UnityEvent m_OnHelpButtonClick = new UnityEvent();
 
-    //private void Start()
-    //{
-    //    m_levelController = FindObjectOfType<LevelController>();
+    private void Start()
+    {
+        m_levelController = FindObjectOfType<LevelController>();
 
-    //    SetCurrencyCounter(Wallet.Currency);
+        //SetCurrencyCounter(Wallet.Currency);
 
-    //    Wallet.m_OnCurrencyCountChange.AddListener(SetCurrencyCounter);
-    //    GameController.Instance.m_OnGameEnd.AddListener(ShowEndOfGame);
-    //}
+        Wallet.m_OnCurrencyCountChange.AddListener(SetCurrencyCounter);
+        GameController.Instance.m_OnGameEnd.AddListener(ShowEndOfGame);
+    }
 
-    //private void OnDestroy()//temp
-    //{
-    //    Wallet.m_OnCurrencyCountChange.RemoveListener(SetCurrencyCounter);
-    //    GameController.Instance.m_OnGameEnd.RemoveListener(ShowEndOfGame);
-    //}
+    private void OnDestroy()
+    {
+        Wallet.m_OnCurrencyCountChange.RemoveListener(SetCurrencyCounter);
+        GameController.Instance.m_OnGameEnd.RemoveListener(ShowEndOfGame);
+    }
 
     private void ShowEndOfGame(bool isWin)
     {
-        m_tapArea.SetActive(false);
+        //m_tapArea.SetActive(false);
 
         if (isWin)
         {
             SetLevelCompletedText();
-            SetRewardText();
+            SetStars();
+            //SetRewardText();
 
             m_winScreen.SetActive(true);
         }
@@ -65,10 +68,10 @@ public class UIManager : MonoBehaviour
         m_levelCompletedText.text = "LEVEL " + LevelManager.Instance.GetCurrentLevelNumber() + " COMPLETED";
     }
 
-    private void SetRewardText()
-    {
-        m_rewardedText.text = "REWARD: " + m_levelController.CalculateReward().ToString();
-    }
+    //private void SetRewardText()
+    //{
+    //    m_rewardedText.text = "REWARD: " + m_levelController.CalculateReward().ToString();
+    //}
 
     //public void StartGameplay()
     //{
@@ -80,11 +83,16 @@ public class UIManager : MonoBehaviour
     //    GameController.Instance.StartGameplay();
     //}
 
-    public void RestartLevelButton()
+    public void RestartLevelButton()//
     {
-        GameController.Instance.SetPause(false);
+        //GameController.Instance.SetPause(false);
 
-        LevelManager.Instance.RestartCurrentLevel();
+        //LevelManager.Instance.RestartCurrentLevel();
+
+        m_lossScreen.SetActive(false);
+        m_winScreen.SetActive(false);
+
+        GameController.Instance.ContinueGameplayAfterLosing();
     }
 
     public void LoadMainMenuButton()
@@ -115,12 +123,22 @@ public class UIManager : MonoBehaviour
         m_pauseScreen.SetActive(false);
     }
 
+    private void SetStars()
+    {
+        int countOfStars = m_levelController.CalculateCountOfStars();
+
+        for (int i = 0; i < m_stars.Length; i++)
+        {
+            m_stars[i].SetActive(i < countOfStars);
+        }
+    }
+
     //public void HelpButton()//temp
     //{
     //    m_OnHelpButtonClick.Invoke();
     //}
 
-    public void ReloadTemp()
+    public void ReloadTemp()//temp
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }

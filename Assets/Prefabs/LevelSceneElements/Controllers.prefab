@@ -39,11 +39,14 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6253669354652945697}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5f84ffd3e7c8e4c4bbcb6c9490ba313f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  m_OnContinueGameplayAfterLosing:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!114 &6806406144932767526
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -51,18 +54,10 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6253669354652945697}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: feb1c5544c721104a8d27e16e5ed60b3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_garage: {fileID: 0}
-  m_teleportPoints: []
-  m_checkBotsTimeInterval: 0
-  m_botLagMaxDistance: 0
-  m_botAheadMaxDistance: 0
-  m_additionalStock: 0
-  m_botStartDelay: 0
-  m_shareOfBotsForDelay: 0
-  m_rewardMultiplier: 0
-  m_timeBufferAfterPlayerFinish: 0
+  m_playerPrefab: {fileID: 7606280162111480168, guid: b415a68435915af47b0de24cfe3808a8,
+    type: 3}
