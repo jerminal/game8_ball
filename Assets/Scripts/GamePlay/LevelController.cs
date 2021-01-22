@@ -96,7 +96,7 @@ public class LevelController : MonoBehaviour
 
     public int CalculateCountOfStars()
     {
-        float shareOfCollectedCoins = m_counterOfCollectedCoins / m_levelCountOfCoins;
+        float shareOfCollectedCoins = (float)m_counterOfCollectedCoins / (float)m_levelCountOfCoins;
         int countOfStars;
 
         if (shareOfCollectedCoins < 0.5f)
@@ -112,7 +112,11 @@ public class LevelController : MonoBehaviour
             countOfStars = 3;
         }
 
-        PlayerPrefs.SetInt("Level" + LevelManager.Instance.GetCurrentLevelNumber(), countOfStars);
+        if (!PlayerPrefs.HasKey("Level" + LevelManager.Instance.GetCurrentLevelNumber()))
+        {
+            PlayerPrefs.SetInt("Level" + LevelManager.Instance.GetCurrentLevelNumber(), countOfStars);            
+        }
+
         return countOfStars;
     }
 }
