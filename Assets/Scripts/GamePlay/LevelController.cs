@@ -20,6 +20,18 @@ public class LevelController : MonoBehaviour
     private CinemachineVirtualCamera m_virtualCamera;
     private CinemachineOrbitalTransposer m_cinemachineOrbitalTransposer;
 
+    public int LevelCountOfCoins
+    {
+        get
+        {
+            return m_levelCountOfCoins;
+        }
+        set
+        {
+            m_levelCountOfCoins = value;
+        }
+    }
+
     public int CounterOfCollectedCoins
     {
         get
@@ -37,16 +49,16 @@ public class LevelController : MonoBehaviour
         m_startPoint = GameObject.FindGameObjectWithTag("StartPoint").transform;
 
         InstantiatePlayer();
+
+        m_levelCountOfCoins = GameObject.FindGameObjectsWithTag("Coin").Length;
+        Wallet.Currency = 0;
     }
 
     void Start()
     {
         m_playerRigidbody = m_player.GetComponent<Rigidbody>();
         
-        m_currentCheckPoint = m_startPoint;
-
-        m_levelCountOfCoins = GameObject.FindGameObjectsWithTag("Coin").Length;
-        Wallet.Currency = 0;
+        m_currentCheckPoint = m_startPoint;        
 
         m_virtualCamera = FindObjectOfType<CinemachineVirtualCamera>();
         m_cinemachineOrbitalTransposer = m_virtualCamera.GetCinemachineComponent<CinemachineOrbitalTransposer>();
