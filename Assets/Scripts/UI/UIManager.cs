@@ -89,6 +89,7 @@ public class UIManager : MonoBehaviour
 
         //LevelManager.Instance.RestartCurrentLevel();
 
+        m_pauseScreen.SetActive(false);
         m_lossScreen.SetActive(false);
         m_winScreen.SetActive(false);
 
