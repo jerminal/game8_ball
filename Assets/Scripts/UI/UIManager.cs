@@ -28,7 +28,7 @@ public class UIManager : MonoBehaviour
     {
         m_levelController = FindObjectOfType<LevelController>();
 
-        //SetCurrencyCounter(Wallet.Currency);
+        SetCurrencyCounter(Wallet.Currency);
 
         Wallet.m_OnCurrencyCountChange.AddListener(SetCurrencyCounter);
         GameController.Instance.m_OnGameEnd.AddListener(ShowEndOfGame);
@@ -60,7 +60,7 @@ public class UIManager : MonoBehaviour
 
     private void SetCurrencyCounter(int countOfCurrency)
     {
-        m_currencyCounterText.text = countOfCurrency.ToString();
+        m_currencyCounterText.text = countOfCurrency.ToString() + "/" + m_levelController.LevelCountOfCoins.ToString();
     }
 
     private void SetLevelCompletedText()
@@ -89,6 +89,7 @@ public class UIManager : MonoBehaviour
 
         //LevelManager.Instance.RestartCurrentLevel();
 
+        m_pauseScreen.SetActive(false);
         m_lossScreen.SetActive(false);
         m_winScreen.SetActive(false);
 
