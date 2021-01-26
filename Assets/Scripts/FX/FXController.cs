@@ -11,7 +11,7 @@ public class FXController : MonoBehaviour
     [SerializeField] private float m_destroyTime;
     private GameObject m_FX;
     private ParticleSystem m_particleSystem;
-    private Vector2 m_defaultPosition;
+    private Vector3 m_defaultPosition;
 
     private void Start()
     {
@@ -30,7 +30,7 @@ public class FXController : MonoBehaviour
         m_particleSystem = m_FX.GetComponent<ParticleSystem>();
     }
     
-    private void Play(Vector2 position, Quaternion rotation, Vector3 scale)
+    private void Play(Vector3 position, Quaternion rotation, Vector3 scale)
     {
         m_FX.transform.position = position;
         m_FX.transform.rotation = rotation;
@@ -49,16 +49,16 @@ public class FXController : MonoBehaviour
         Play(m_defaultPosition, Quaternion.identity, m_FX.transform.localScale);
     }
 
-    public void PlayFX(Vector2 position)
+    public void PlayFX(Vector3 position)
     {
         Play(position, Quaternion.identity, m_FX.transform.localScale);
     }
 
-    public void PlayFX(Vector3 scaleMultiplier)
-    {
-        Play(m_defaultPosition, Quaternion.identity, new Vector3
-            (m_FX.transform.localScale.x * scaleMultiplier.x,
-            m_FX.transform.localScale.y * scaleMultiplier.y,
-            m_FX.transform.localScale.z * scaleMultiplier.z));
-    }
+    //public void PlayFX(Vector3 scaleMultiplier)
+    //{
+    //    Play(m_defaultPosition, Quaternion.identity, new Vector3
+    //        (m_FX.transform.localScale.x * scaleMultiplier.x,
+    //        m_FX.transform.localScale.y * scaleMultiplier.y,
+    //        m_FX.transform.localScale.z * scaleMultiplier.z));
+    //}
 }

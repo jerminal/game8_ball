@@ -11,6 +11,8 @@ public class Coin : MonoBehaviour
             Wallet.ChangeCurrencyCount(1);
             FindObjectOfType<LevelController>().CounterOfCollectedCoins++;
 
+            GetComponentInParent<FXController>().PlayFX();
+
             Destroy(transform.parent.gameObject);
         }
     }
