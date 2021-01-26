@@ -20,6 +20,10 @@ public class LevelController : MonoBehaviour
     private CinemachineVirtualCamera m_virtualCamera;
     private CinemachineOrbitalTransposer m_cinemachineOrbitalTransposer;
 
+    private WaitForSeconds m_delay;
+
+    private float m_defaultCameraRotation;
+
     public int LevelCountOfCoins
     {
         get
@@ -47,6 +51,7 @@ public class LevelController : MonoBehaviour
     private void OnEnable()
     {
         m_startPoint = GameObject.FindGameObjectWithTag("StartPoint").transform;
+        m_currentCheckPoint = m_startPoint;
 
         InstantiatePlayer();
 
@@ -56,12 +61,14 @@ public class LevelController : MonoBehaviour
 
     void Start()
     {
-        m_playerRigidbody = m_player.GetComponent<Rigidbody>();
-        
-        m_currentCheckPoint = m_startPoint;        
+        m_playerRigidbody = m_player.GetComponent<Rigidbody>();                
 
         m_virtualCamera = FindObjectOfType<CinemachineVirtualCamera>();
         m_cinemachineOrbitalTransposer = m_virtualCamera.GetCinemachineComponent<CinemachineOrbitalTransposer>();
+
+        m_delay = new WaitForSeconds(0.1f);
+
+        m_defaultCameraRotation = m_currentCheckPoint.rotation.eulerAngles.y;
 
         //AnalyticsManager.Instance.LogEventWithPropertyInt("LevelStart", "Number", LevelManager.Instance.GetCurrentLevelNumber());
 
@@ -78,7 +85,7 @@ public class LevelController : MonoBehaviour
     private void InstantiatePlayer()
     {
         //m_player = Instantiate(m_garage.GetPlayerCarItem().m_prefab);
-        m_player = Instantiate(m_playerPrefab, m_startPoint.position, m_startPoint.rotation);
+        m_player = Instantiate(m_playerPrefab, m_currentCheckPoint.position, m_currentCheckPoint.rotation);
     }
 
     public void SetNewCheckPoint(Transform transform)
@@ -89,12 +96,13 @@ public class LevelController : MonoBehaviour
     private void SetPlayerPositionInCheckPoint()
     {
         m_player.transform.position = m_currentCheckPoint.position;
-        //m_player.transform.rotation = m_currentCheckPoint.rotation;
+        m_player.transform.rotation = m_currentCheckPoint.rotation;
 
         m_playerRigidbody.velocity = Vector3.zero;
+        m_playerRigidbody.angularVelocity = Vector3.zero;
 
-        m_cinemachineOrbitalTransposer.m_XAxis.Value = m_currentCheckPoint.rotation.eulerAngles.y;
-    }    
+        StartCoroutine(SetXAxis());        
+    }
 
     private void CompleteLevel(bool isWin)
     {
@@ -130,5 +138,17 @@ public class LevelController : MonoBehaviour
         }
 
         return countOfStars;
+    }
+
+    private IEnumerator SetXAxis()
+    {
+        float additionalRotation = m_currentCheckPoint.rotation.eulerAngles.y - m_defaultCameraRotation;
+
+        for (int i = 0; i < 10; i++)
+        {
+            yield return m_delay;
+
+            m_cinemachineOrbitalTransposer.m_XAxis.Value = additionalRotation;
+        }
     }
 }

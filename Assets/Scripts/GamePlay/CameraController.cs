@@ -21,7 +21,7 @@ public class CameraController : MonoBehaviour
 
         m_virtualCamera.Follow = m_playerTransform;
         m_virtualCamera.LookAt = m_playerTransform;
-    }
+    }    
 
     private void FixedUpdate()
     {
