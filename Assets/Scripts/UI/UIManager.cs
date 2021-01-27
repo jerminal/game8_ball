@@ -21,13 +21,14 @@ public class UIManager : MonoBehaviour
     [SerializeField] private GameObject[] m_stars;
 
     [SerializeField] private GameObject m_infoCheckPoint;
+    [SerializeField] private GameObject m_tutorial;
 
     private LevelController m_levelController;
 
     private WaitForSeconds m_delay = new WaitForSeconds(2);
 
     //public static UnityEvent m_OnHelpButtonClick = new UnityEvent();
-
+    
     private void Start()
     {
         m_levelController = FindObjectOfType<LevelController>();
@@ -162,5 +163,10 @@ public class UIManager : MonoBehaviour
         yield return m_delay;
 
         m_infoCheckPoint.SetActive(false);
+    }
+
+    public void ShowTutorial()
+    {
+        m_tutorial.SetActive(true);
     }
 }

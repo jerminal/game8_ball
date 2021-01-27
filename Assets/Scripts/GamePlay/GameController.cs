@@ -41,13 +41,17 @@ public class GameController : MonoBehaviour
     //public static UnityEvent m_OnStartGameplay = new UnityEvent();
     public UnityEvent m_OnContinueGameplayAfterLosing = new UnityEvent();
     public GameEvent m_OnGameEnd = new GameEvent();
+    //public UnityEvent m_OnFirstStart = new UnityEvent();
 
     void Start()
     {
+        //PlayerPrefs.DeleteAll();
+
         if (FirstStart)
         {
             FirstStart = true;
-            AnalyticsManager.Instance.LogEvent("AppInstall");
+            //AnalyticsManager.Instance.LogEvent("AppInstall");
+            FindObjectOfType<UIManager>().ShowTutorial();
         }
 
         m_OnGameEnd.AddListener(SetEndOfGame);
