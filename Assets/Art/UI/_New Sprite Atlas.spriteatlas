@@ -25,11 +25,11 @@ SpriteAtlas:
       m_BuildTarget: Android
       m_MaxTextureSize: 4096
       m_ResizeAlgorithm: 0
-      m_TextureFormat: 64
+      m_TextureFormat: 65
       m_TextureCompression: 1
-      m_CompressionQuality: 50
+      m_CompressionQuality: 100
       m_CrunchedCompression: 0
-      m_AllowsAlphaSplitting: 0
+      m_AllowsAlphaSplitting: 1
       m_Overridden: 1
       m_AndroidETC2FallbackOverride: 0
       m_ForceMaximumCompressionQuality_BC6H_BC7: 0
@@ -39,7 +39,7 @@ SpriteAtlas:
       blockOffset: 1
       allowAlphaSplitting: 0
       enableRotation: 1
-      enableTightPacking: 1
+      enableTightPacking: 0
     variantMultiplier: 1
     packables:
     - {fileID: 102900000, guid: a27f0b8b37a4a66469daa1ca1ac12fdb, type: 3}
