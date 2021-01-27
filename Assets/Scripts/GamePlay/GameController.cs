@@ -50,7 +50,7 @@ public class GameController : MonoBehaviour
         if (FirstStart)
         {
             FirstStart = true;
-            //AnalyticsManager.Instance.LogEvent("AppInstall");
+            AnalyticsManager.Instance.LogEvent("AppInstall");
             FindObjectOfType<UIManager>().ShowTutorial();
         }
 

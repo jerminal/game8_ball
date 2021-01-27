@@ -70,7 +70,7 @@ public class LevelController : MonoBehaviour
 
         m_defaultCameraRotation = m_currentCheckPoint.rotation.eulerAngles.y;
 
-        //AnalyticsManager.Instance.LogEventWithPropertyInt("LevelStart", "Number", LevelManager.Instance.GetCurrentLevelNumber());
+        AnalyticsManager.Instance.LogEventWithPropertyInt("LevelStart", "Number", LevelManager.Instance.GetCurrentLevelNumber());
 
         GameController.Instance.m_OnContinueGameplayAfterLosing.AddListener(SetPlayerPositionInCheckPoint);
         GameController.Instance.m_OnGameEnd.AddListener(CompleteLevel);

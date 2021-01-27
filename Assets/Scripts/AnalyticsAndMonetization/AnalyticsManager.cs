@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 //using Firebase.Analytics;
 using Facebook.Unity;
+using AppsFlyerSDK;
 using System;
 using System.Globalization;
 //using GameAnalyticsSDK;
@@ -102,6 +103,7 @@ public class AnalyticsManager : MonoBehaviour
         //amplitude.logEvent(eventName);
         //GameAnalytics.NewDesignEvent(eventName);
         AppMetrica.Instance.ReportEvent(eventName);
+        AppsFlyer.sendEvent(eventName, new Dictionary<string, string>());
     }
 
     public void LogEventWithPropertyInt(string eventName, string eventKey, int eventValue)
@@ -113,6 +115,12 @@ public class AnalyticsManager : MonoBehaviour
         FB.LogAppEvent(eventName, null, parameters);
         //amplitude.logEvent(eventName, parameters);
         AppMetrica.Instance.ReportEvent(eventName, parameters);
+
+        //var parametersAF = new Dictionary<string, string>();
+        //parametersAF[eventKey] = eventValue.ToString();
+
+        //AppsFlyer.sendEvent(eventName, parametersAF);
+        AppsFlyer.sendEvent(eventName + "_" + eventKey + "_" + eventValue, new Dictionary<string, string>());
     }
 
     //public void LogEventWithPropertyString(string eventName, string eventKey, string eventValue)
