@@ -20,7 +20,11 @@ public class UIManager : MonoBehaviour
 
     [SerializeField] private GameObject[] m_stars;
 
+    [SerializeField] private GameObject m_infoCheckPoint;
+
     private LevelController m_levelController;
+
+    private WaitForSeconds m_delay = new WaitForSeconds(2);
 
     //public static UnityEvent m_OnHelpButtonClick = new UnityEvent();
 
@@ -32,12 +36,14 @@ public class UIManager : MonoBehaviour
 
         Wallet.m_OnCurrencyCountChange.AddListener(SetCurrencyCounter);
         GameController.Instance.m_OnGameEnd.AddListener(ShowEndOfGame);
+        CheckPoint.m_OnCheckPointEnter.AddListener(SetInfoCheckPoint);
     }
 
     private void OnDestroy()
     {
         Wallet.m_OnCurrencyCountChange.RemoveListener(SetCurrencyCounter);
         GameController.Instance.m_OnGameEnd.RemoveListener(ShowEndOfGame);
+        CheckPoint.m_OnCheckPointEnter.RemoveListener(SetInfoCheckPoint);
     }
 
     private void ShowEndOfGame(bool isWin)
@@ -142,5 +148,19 @@ public class UIManager : MonoBehaviour
     public void ReloadTemp()//temp
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
+    private void SetInfoCheckPoint()
+    {
+        StartCoroutine(ShowInfoCheckPoint());
+    }
+
+    private IEnumerator ShowInfoCheckPoint()
+    {
+        m_infoCheckPoint.SetActive(true);
+
+        yield return m_delay;
+
+        m_infoCheckPoint.SetActive(false);
     }
 }
