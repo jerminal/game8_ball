@@ -1,0 +1,125 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: _New Sprite Atlas
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 1
+      compressionQuality: 50
+      maxTextureSize: 2048
+      textureCompression: 0
+      filterMode: 1
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings:
+    - serializedVersion: 3
+      m_BuildTarget: Android
+      m_MaxTextureSize: 4096
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: 64
+      m_TextureCompression: 1
+      m_CompressionQuality: 50
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 1
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    packingSettings:
+      serializedVersion: 2
+      padding: 4
+      blockOffset: 1
+      allowAlphaSplitting: 0
+      enableRotation: 1
+      enableTightPacking: 1
+    variantMultiplier: 1
+    packables:
+    - {fileID: 102900000, guid: a27f0b8b37a4a66469daa1ca1ac12fdb, type: 3}
+    - {fileID: 102900000, guid: 04afb21fbe80b4a4d998dfc483f30f01, type: 3}
+    totalSpriteSurfaceArea: 12980822
+    bindAsDefault: 1
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: 21300000, guid: f154f7205866b0c4fa852fda5e412075, type: 3}
+  - {fileID: 21300000, guid: 630e22e0b7941834586f39866b99a19b, type: 3}
+  - {fileID: 21300000, guid: f89ad8f024b653b459970d9c375f8e3a, type: 3}
+  - {fileID: 21300000, guid: e784a941aded6284f8b137a9f976cd65, type: 3}
+  - {fileID: 21300000, guid: c212d0d1385ac5e4189f465ff2a1b9f7, type: 3}
+  - {fileID: 21300000, guid: 27fba3e16a1988149ae198c8b68ac6a3, type: 3}
+  - {fileID: 21300000, guid: b242d7a2ddd121945958bf39af91d26f, type: 3}
+  - {fileID: 21300000, guid: 6cfea8739d1433340aa61597e52c6fb2, type: 3}
+  - {fileID: 21300000, guid: cb947dc41af98d342969f505b93368c7, type: 3}
+  - {fileID: 21300000, guid: 382caa550f426bc47ba48600d6733d47, type: 3}
+  - {fileID: 21300000, guid: 3a9366a5a598fa946aa55b18c952abec, type: 3}
+  - {fileID: 21300000, guid: 1c33f696ed174b34aa0726ab5540f02a, type: 3}
+  - {fileID: 21300000, guid: 3d8e51b6508914245b8b096bf7a297cc, type: 3}
+  - {fileID: 21300000, guid: 20aa33d6c2d269b44b287d4f2f8a2a18, type: 3}
+  - {fileID: 21300000, guid: 5eed0b5764f533e43bb16339780bef38, type: 3}
+  - {fileID: 21300000, guid: 7519bf77f87b956429730e3a661379c9, type: 3}
+  - {fileID: 21300000, guid: 0c376048d450b1b40a44981c77ba67e0, type: 3}
+  - {fileID: 21300000, guid: f9aaf64830faeb2498d1b50fe97b075a, type: 3}
+  - {fileID: 21300000, guid: 0f229b68572c1584fafeed50675d7a2d, type: 3}
+  - {fileID: 21300000, guid: 8a129588373192447812ebfd9df4904b, type: 3}
+  - {fileID: 21300000, guid: dcc7f01a6cc13c2448971956e2cc4f61, type: 3}
+  - {fileID: 21300000, guid: b6ef2c5a20fb5664ca8ea252dff4b8a0, type: 3}
+  - {fileID: 21300000, guid: 425838aa02def4346a14e1571dc09f57, type: 3}
+  - {fileID: 21300000, guid: 76cdf3eac209f3f4ea6fe9e6009c5964, type: 3}
+  - {fileID: 21300000, guid: f61e770c6c7f94b4c9f7338bad13f39e, type: 3}
+  - {fileID: 21300000, guid: 8180aa1cb5e769246a06789a31220106, type: 3}
+  - {fileID: 21300000, guid: c017175cdcf2ae145ad3d03a64b92733, type: 3}
+  - {fileID: 21300000, guid: 19e93c5ca12e2af42bfa9bdbac397f38, type: 3}
+  - {fileID: 21300000, guid: 338eaefca9c437e4d92343c5c17b4c46, type: 3}
+  - {fileID: 21300000, guid: f981a97e15718704db0ec6c764b016d1, type: 3}
+  - {fileID: 21300000, guid: c408cdae3447069408efcf1afc13cb8f, type: 3}
+  - {fileID: 21300000, guid: fcfaacde230407f40859040fe7b1bda1, type: 3}
+  - {fileID: 21300000, guid: d3ed1dfe81c6c9b41b7629ed8f90155e, type: 3}
+  - {fileID: 21300000, guid: 9a5bc0bf0638ea54fbb98e2575940708, type: 3}
+  - {fileID: 21300000, guid: ad8de8bf28601ab4db7d65d9a9fb327f, type: 3}
+  - {fileID: 21300000, guid: 85ebbcdf962c5094eb58136e1bab35c9, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - next
+  - resume
+  - pause
+  - level
+  - arrow
+  - vibr
+  - Inactive_star
+  - n-vibr
+  - coin finish
+  - bg_full
+  - list-level
+  - back-car
+  - try again
+  - hold
+  - tap
+  - list
+  - choose level
+  - play
+  - this-car
+  - infinite
+  - n-settings
+  - list-coin-finish
+  - volume
+  - n-volume
+  - not enough money
+  - Active_star
+  - no
+  - list-play
+  - list back
+  - edit
+  - setting-list
+  - settings
+  - list-car
+  - ok
+  - menu
+  - coin
+  m_Tag: _New Sprite Atlas
+  m_IsVariant: 0
