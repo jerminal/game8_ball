@@ -24,6 +24,8 @@ public class LevelController : MonoBehaviour
 
     private float m_defaultCameraRotation;
 
+    private int m_attemptCounter;
+
     public int LevelCountOfCoins
     {
         get
@@ -95,6 +97,13 @@ public class LevelController : MonoBehaviour
 
     private void SetPlayerPositionInCheckPoint()
     {
+        m_attemptCounter++;
+        
+        if (LevelManager.Instance.GetCurrentLevelNumber() != 1 && m_attemptCounter > 2)
+        {
+            Applovin.Instance.ShowInterstitial();
+        }        
+
         m_player.transform.position = m_currentCheckPoint.position;
         m_player.transform.rotation = m_currentCheckPoint.rotation;
 
