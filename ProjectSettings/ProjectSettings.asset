@@ -171,7 +171,7 @@ PlayerSettings:
     Android: com.testgame.ballsway
     iPhone: com.createx.insaneracing
   buildNumber: {}
-  AndroidBundleVersionCode: 1
+  AndroidBundleVersionCode: 2
   AndroidMinSdkVersion: 19
   AndroidTargetSdkVersion: 0
   AndroidPreferredInstallLocation: 1
