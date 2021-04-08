@@ -37,7 +37,7 @@ public class Applovin : MonoBehaviour
     private void Start()
     {
         InitializeInterstitialAds();
-        InitializeRewardedAds();
+        //InitializeRewardedAds();
     }    
 
     public void InitializeInterstitialAds()
