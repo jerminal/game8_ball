@@ -171,7 +171,7 @@ PlayerSettings:
     Android: com.testgame.ballsway
     iPhone: com.testgame.ballsway
   buildNumber:
-    iPhone: 2
+    iPhone: 3
   AndroidBundleVersionCode: 4
   AndroidMinSdkVersion: 19
   AndroidTargetSdkVersion: 0
