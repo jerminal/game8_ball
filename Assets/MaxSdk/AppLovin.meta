@@ -2,6 +2,7 @@ fileFormatVersion: 2
 guid: 7ba33972eee8548d4897686050d1b635
 labels:
 - al_max
+- al_max_export_path-MaxSdk/AppLovin
 - al_max_export_path-MaxSdk\AppLovin
 folderAsset: yes
 DefaultImporter:

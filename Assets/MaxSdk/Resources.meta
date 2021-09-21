@@ -2,6 +2,7 @@ fileFormatVersion: 2
 guid: c9f53a150953a8e448242d157457c03b
 labels:
 - al_max
+- al_max_export_path-MaxSdk/Resources
 - al_max_export_path-MaxSdk\Resources
 folderAsset: yes
 DefaultImporter:

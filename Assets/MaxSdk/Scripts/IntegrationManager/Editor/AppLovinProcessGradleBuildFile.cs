@@ -37,11 +37,12 @@ namespace AppLovinMax.Scripts.IntegrationManager.Editor
         private static readonly Regex TokenAppLovinPlugin = new Regex(".*apply plugin:.+?(?=applovin-quality-service).*");
 
         private const string BuildScriptMatcher = "buildscript";
-        private const string QualityServiceMavenRepo = "maven { url 'https://applovin.bintray.com/Quality-Service' }";
+        private const string QualityServiceMavenRepo = "maven { url 'https://artifacts.applovin.com/android' }";
         private const string QualityServiceDependencyClassPath = "classpath 'com.applovin.quality:AppLovinQualityServiceGradlePlugin:3.+'";
         private const string QualityServiceApplyPlugin = "apply plugin: 'applovin-quality-service'";
         private const string QualityServicePlugin = "applovin {";
         private const string QualityServiceApiKey = "    apiKey '{0}'";
+        private const string QualityServiceBintrayMavenRepo = "https://applovin.bintray.com/Quality-Service";
 
         // Legacy plugin detection variables
         private static readonly Regex TokenSafeDkLegacyApplyPlugin = new Regex(".*apply plugin:.+?(?=safedk).*");
@@ -172,7 +173,9 @@ namespace AppLovinMax.Scripts.IntegrationManager.Editor
             // Wait for the download to complete or the request to timeout.
             while (!operation.isDone) { }
 
-#if UNITY_2017_2_OR_NEWER
+#if UNITY_2020_1_OR_NEWER
+            if (unityWebRequest.result != UnityWebRequest.Result.Success)
+#elif UNITY_2017_2_OR_NEWER
             if (unityWebRequest.isNetworkError || unityWebRequest.isHttpError)
 #else
             if (webRequest.isError)
@@ -284,8 +287,17 @@ namespace AppLovinMax.Scripts.IntegrationManager.Editor
                 var pluginMatched = false;
                 var insideAppLovinClosure = false;
                 var updatedApiKey = false;
+                var mavenRepoUpdated = false;
                 foreach (var line in lines)
                 {
+                    // Bintray maven repo is no longer being used. Update to s3 maven repo.
+                    if (!mavenRepoUpdated && line.Contains(QualityServiceBintrayMavenRepo))
+                    {
+                        outputLines.Add(GetFormattedBuildScriptLine(QualityServiceMavenRepo));
+                        mavenRepoUpdated = true;
+                        continue;
+                    }
+
                     if (!pluginMatched && line.Contains(QualityServicePlugin))
                     {
                         insideAppLovinClosure = true;
