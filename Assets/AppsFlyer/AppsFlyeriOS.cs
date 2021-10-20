@@ -144,6 +144,7 @@ namespace AppsFlyerSDK
         /// Set this flag to true, to collect the current device name(e.g. "My iPhone"). Default value is false.
         /// </summary>
         /// <param name="shouldCollectDeviceName">boolean shouldCollectDeviceName.</param>
+         [System.Obsolete("This is deprecated")]
         public static void setShouldCollectDeviceName(bool shouldCollectDeviceName)
         {
 #if !UNITY_EDITOR
@@ -515,6 +516,15 @@ namespace AppsFlyerSDK
 #endif
         }
 
+           /// <summary>
+        /// Set the language of the device.
+        /// </summary>
+        public static void setCurrentDeviceLanguage(string language){
+#if !UNITY_EDITOR
+            _setCurrentDeviceLanguage(language);
+#endif
+        }
+
         /*
          * AppsFlyer ios method mapping
          */
@@ -641,6 +651,9 @@ namespace AppsFlyerSDK
 
         [DllImport("__Internal")]
         private static extern void _subscribeForDeepLink(string objectName);
+
+        [DllImport("__Internal")]
+        private static extern void _setCurrentDeviceLanguage(string language);
 
     }
 

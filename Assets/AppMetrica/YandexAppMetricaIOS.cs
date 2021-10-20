@@ -12,6 +12,7 @@ using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using System;
 using System.Globalization;
+using YMMJSONUtils;
 
 #if UNITY_IPHONE || UNITY_IOS
 
@@ -28,6 +29,12 @@ public class YandexAppMetricaIOS : BaseYandexAppMetrica
 
     [DllImport ("__Internal")]
     private static extern void ymm_reportError (string condition, string stackTrace);
+
+    [DllImport ("__Internal")]
+    private static extern void ymm_reportErrorWithIdentifier (string groupIdentifier, string condition, string stackTrace);
+
+    [DllImport ("__Internal")]
+    private static extern void ymm_reportErrorWithException (string groupIdentifier, string condition, string exceptionJson);
 
     [DllImport ("__Internal")]
     private static extern void ymm_setLocationTracking (bool enabled);
@@ -64,8 +71,15 @@ public class YandexAppMetricaIOS : BaseYandexAppMetrica
 
     [DllImport ("__Internal")]
     private static extern void ymm_reportAppOpen (string deeplink);
-    
+
+    [DllImport ("__Internal")]
+    private static extern void ymm_putErrorEnvironmentValue (string key, string value);
+
+    [DllImport ("__Internal")]
+    private static extern void ymm_requestTrackingAuthorization (YMMRequestTrackingAuthorization callbackDelegate, IntPtr actionPtr);
+
     private delegate void YMMRequestDeviceIDCallbackDelegate (IntPtr actionPtr, string deviceId, string errorString);
+    private delegate void YMMRequestTrackingAuthorization (IntPtr actionPtr, long status);
 
     #region IYandexAppMetrica implementation
 
@@ -95,9 +109,24 @@ public class YandexAppMetricaIOS : BaseYandexAppMetrica
         ymm_reportEventWithParameters (message, JsonStringFromDictionary (parameters));
     }
 
+    public override void ReportEvent (string message, string json)
+    {
+        ymm_reportEventWithParameters (message, json);
+    }
+
     public override void ReportError (string condition, string stackTrace)
     {
         ymm_reportError (condition, stackTrace);
+    }
+
+    public override void ReportError (string groupIdentifier, string condition, string stackTrace)
+    {
+        ymm_reportErrorWithIdentifier (groupIdentifier, condition, stackTrace);
+    }
+
+    public override void ReportError (string groupIdentifier, string condition, Exception exception)
+    {
+        ymm_reportErrorWithException (groupIdentifier, condition, JsonStringFromDictionary(exception.ToHashtable ()));
     }
 
     public override void SetLocationTracking (bool enabled)
@@ -156,15 +185,25 @@ public class YandexAppMetricaIOS : BaseYandexAppMetrica
     {
         ymm_requestAppMetricaDeviceID (RequestDeviceIDCallback, ActionToIntPtr (action));
     }
-    
+
     public override void ReportAppOpen (string deeplink)
     {
         ymm_reportAppOpen (deeplink);
     }
 
+    public override void PutErrorEnvironmentValue (string key, string value)
+    {
+        ymm_putErrorEnvironmentValue (key, value);
+    }
+
     public override void ReportReferralUrl (string referralUrl)
     {
         ymm_reportReferralUrl (referralUrl);
+    }
+
+    public override void RequestTrackingAuthorization (Action<YandexAppMetricaRequestTrackingStatus> action)
+    {
+        ymm_requestTrackingAuthorization (RequestTrackingAuthorizationCallback, ActionToIntPtr (action));
     }
 
     #endregion
@@ -183,7 +222,7 @@ public class YandexAppMetricaIOS : BaseYandexAppMetrica
         return GCHandle.ToIntPtr (GCHandle.Alloc (obj));
     }
 
-    private static Action<string, YandexAppMetricaRequestDeviceIDError?> IntPtrToAction (IntPtr actionPtr)
+    private static Action<string, YandexAppMetricaRequestDeviceIDError?> ActionForRequestAppMetricaDeviceID (IntPtr actionPtr)
     {
         if (IntPtr.Zero.Equals (actionPtr)) {
             return null;
@@ -196,13 +235,13 @@ public class YandexAppMetricaIOS : BaseYandexAppMetrica
     [AOT.MonoPInvokeCallback (typeof (YMMRequestDeviceIDCallbackDelegate))]
     private static void RequestDeviceIDCallback (IntPtr actionPtr, string deviceId, string errorString)
     {
-        Action<string, YandexAppMetricaRequestDeviceIDError?> action = IntPtrToAction (actionPtr);
+        Action<string, YandexAppMetricaRequestDeviceIDError?> action = ActionForRequestAppMetricaDeviceID (actionPtr);
         if (action != null) {
             action.Invoke (deviceId, RequestDeviceIDErrorFromString (errorString));
         }
     }
 
-    private static YandexAppMetricaRequestDeviceIDError? RequestDeviceIDErrorFromString (string errorString) 
+    private static YandexAppMetricaRequestDeviceIDError? RequestDeviceIDErrorFromString (string errorString)
     {
         if (string.IsNullOrEmpty (errorString)) {
             return null;
@@ -212,6 +251,25 @@ public class YandexAppMetricaIOS : BaseYandexAppMetrica
             return (YandexAppMetricaRequestDeviceIDError?) error;
         } catch (ArgumentException) {
             return YandexAppMetricaRequestDeviceIDError.UNKNOWN;
+        }
+    }
+
+    private static Action<YandexAppMetricaRequestTrackingStatus> ActionForRequestTrackingAuthorization (IntPtr actionPtr)
+    {
+        if (IntPtr.Zero.Equals (actionPtr)) {
+            return null;
+        }
+
+        var gcHandle = GCHandle.FromIntPtr (actionPtr);
+        return gcHandle.Target as Action<YandexAppMetricaRequestTrackingStatus>;
+    }
+
+    [AOT.MonoPInvokeCallback (typeof (YMMRequestTrackingAuthorization))]
+    private static void RequestTrackingAuthorizationCallback (IntPtr actionPtr, long status)
+    {
+        Action<YandexAppMetricaRequestTrackingStatus> action = ActionForRequestTrackingAuthorization (actionPtr);
+        if (action != null) {
+            action.Invoke ((YandexAppMetricaRequestTrackingStatus) status);
         }
     }
 }
@@ -321,6 +379,20 @@ public static class YandexAppMetricaExtensionsIOS
             data["Receipt"] = self.Receipt.Value.ToHashtable ();
         }
         return data;
+    }
+
+    public static Hashtable ToHashtable (this Exception self)
+    {
+        if (self == null) {
+            return null;
+        }
+
+        return new Hashtable
+        {
+            { "type", self.GetType ().Name },
+            { "message", self.Message },
+            { "stacktrace", self.StackTrace },
+        };
     }
 }
 

@@ -8,7 +8,16 @@
 
 #import <YandexMobileMetrica/YandexMobileMetrica.h>
 #import <CoreLocation/CoreLocation.h>
+#import <dlfcn.h>
 #import "YMMBridge.h"
+
+typedef NS_ENUM(NSInteger, YMMTrackingStatus) {
+    MMSTrackingStatusUnavailable = -1,
+    MMSTrackingStatusNotDetermined = 0,
+    MMSTrackingStatusRestricted,
+    MMSTrackingStatusDenied,
+    MMSTrackingStatusAuthorized
+};
 
 static NSString *const kYMMUnityExceptionName = @"UnityException";
 
@@ -140,6 +149,43 @@ void ymm_reportError(char *condition, char *stackTrace)
                                                         reason:stackTraceString
                                                       userInfo:nil];
     [YMMYandexMetrica reportError:conditionString exception:exception onFailure:nil];
+}
+
+void ymm_reportErrorWithIdentifier(char *groupIdentifier, char *condition, char *stackTrace)
+{
+    NSString *groupIdentifierString = ymm_stringFromCString(groupIdentifier);
+    NSString *conditionString = ymm_stringFromCString(condition);
+    NSString *stackTraceString = ymm_stringFromCString(stackTrace);
+
+    NSString *message = [NSString stringWithFormat:@"%@\n%@", conditionString, stackTraceString];
+    YMMError *error = [YMMError errorWithIdentifier:groupIdentifierString message:message parameters:nil];
+    [YMMYandexMetrica reportError:error onFailure:nil];
+}
+
+void ymm_reportErrorWithException(char *groupIdentifier, char *condition, char *exceptionJson)
+{
+    NSString *groupIdentifierString = ymm_stringFromCString(groupIdentifier);
+    NSString *conditionString = ymm_stringFromCString(condition);
+    NSError *errorParsing = nil;
+    NSString *exceptionJsonString = ymm_stringFromCString(exceptionJson);
+    NSDictionary *exceptionDictionary = ymm_dictionaryFromJSONString(exceptionJsonString, &errorParsing);
+
+    if (errorParsing == nil && ymm_isDictionaryOrNil(exceptionDictionary)) {
+        NSString *message;
+        if (exceptionDictionary == nil) {
+            message = [NSString stringWithFormat:@"%@", conditionString];
+        }
+        else {
+            message = [NSString stringWithFormat:@"%@\nC# Exception:\n%@: %@\n%@",
+                       conditionString, exceptionDictionary[@"type"], exceptionDictionary[@"message"],
+                       exceptionDictionary[@"stacktrace"]];
+        }
+        YMMError *error = [YMMError errorWithIdentifier:groupIdentifierString message:message parameters:nil];
+        [YMMYandexMetrica reportError:error onFailure:nil];
+    }
+    else {
+        NSLog(@"Invalid exception json for report error to AppMetrica %@", exceptionJsonString);
+    }
 }
 
 void ymm_setLocationTracking(bool enabled)
@@ -477,4 +523,26 @@ void ymm_reportAppOpen(char *deeplink)
 {
     NSString *deeplinkString = ymm_stringFromCString(deeplink);
     [YMMYandexMetrica handleOpenURL:[NSURL URLWithString:deeplinkString]];
+}
+
+void ymm_putErrorEnvironmentValue(char *key, char *value)
+{
+    [YMMYandexMetrica setErrorEnvironmentValue:ymm_stringFromCString(value) forKey:ymm_stringFromCString(key)];
+}
+
+void ymm_requestTrackingAuthorization(YMMRequestTrackingAuthorization callbackDelegate, YMMAction actionPtr)
+{
+    if (@available(iOS 14, *)) {
+        void *handle = dlopen("AppTrackingTransparency.framework/AppTrackingTransparency", RTLD_LAZY);
+        if (handle != NULL) {
+            Class gMMSTrackingManager = NSClassFromString(@"ATTrackingManager");
+            if ([gMMSTrackingManager respondsToSelector:@selector(requestTrackingAuthorizationWithCompletionHandler:)]) {
+                [gMMSTrackingManager performSelector:@selector(requestTrackingAuthorizationWithCompletionHandler:) withObject:^(YMMTrackingStatus status) {
+                    if (callbackDelegate != nil) {
+                        callbackDelegate(actionPtr, status);
+                    }
+                }];
+            }
+        }
+    }
 }
