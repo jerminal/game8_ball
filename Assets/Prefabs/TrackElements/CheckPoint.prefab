@@ -74,7 +74,7 @@ MonoBehaviour:
   m_prefab: {fileID: 145256, guid: 7b117ab47ae99e74fbb811d488c1eb17, type: 3}
   m_referentialTransformForFXPosition: {fileID: 0}
   m_isFXChildOfThisGameobject: 0
-  m_destroyAfterWork: 1
+  m_destroyAfterWork: 0
   m_destroyTime: 3
 --- !u!1001 &8650269479941585330
 PrefabInstance:
@@ -86,6 +86,10 @@ PrefabInstance:
     - target: {fileID: 141978, guid: af26b85356bc9eb4abbcccf40464e32b, type: 3}
       propertyPath: m_Name
       value: FlareSharpBlue_
+      objectReference: {fileID: 0}
+    - target: {fileID: 453916, guid: af26b85356bc9eb4abbcccf40464e32b, type: 3}
+      propertyPath: m_RootOrder
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 453916, guid: af26b85356bc9eb4abbcccf40464e32b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -100,6 +104,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 453916, guid: af26b85356bc9eb4abbcccf40464e32b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 453916, guid: af26b85356bc9eb4abbcccf40464e32b, type: 3}
       propertyPath: m_LocalRotation.x
       value: -0.7071068
       objectReference: {fileID: 0}
@@ -109,14 +117,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 453916, guid: af26b85356bc9eb4abbcccf40464e32b, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 453916, guid: af26b85356bc9eb4abbcccf40464e32b, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: 453916, guid: af26b85356bc9eb4abbcccf40464e32b, type: 3}
-      propertyPath: m_RootOrder
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 453916, guid: af26b85356bc9eb4abbcccf40464e32b, type: 3}
