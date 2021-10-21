@@ -51,7 +51,27 @@ public class MainMenuManager : MonoBehaviour
                 PlayerPrefs.SetString("PlayerName", value);
             }            
         }
-    }    
+    }
+
+    [Header("ProVersion")]
+    [SerializeField] private GameObject _previewForProVersion;
+    [SerializeField] private GameObject _bannerForProVersion;
+    [SerializeField] private GameObject _cancelProVersionButton;
+    [SerializeField] private GameObject _cancelProVersionScreen;
+    [SerializeField] private GameObject _cancelProVersionText_1;
+    [SerializeField] private GameObject _cancelProVersionText_2;
+
+    private bool PreviewForProVersionShown
+    {
+        get
+        {
+            return PlayerPrefs.HasKey("PreviewForProVersionShown");
+        }
+        set
+        {
+            PlayerPrefs.SetInt("PreviewForProVersionShown", 1);
+        }
+    }
 
     void Start()
     {
@@ -59,7 +79,7 @@ public class MainMenuManager : MonoBehaviour
 
         //SetCurrencyCounter(Wallet.Currency);
         //SetPlayerNameText();
-        
+
         //m_currentCarImage.sprite = m_garage.GetPlayerCarItem().m_bigIcon;
 
         //FillScrollSnapContent();
@@ -69,6 +89,13 @@ public class MainMenuManager : MonoBehaviour
         //m_simpleScrollSnap.onNearestPanelChanged.AddListener(SetUIElementsForCurrentCarItem);
         //Buyer.m_OnSuccessfulPurchase.AddListener(delegate { SetUIElementsForCurrentCarItem(m_currentScrollSnapItemIndex); });
         //Buyer.m_OnUnSuccessfulPurchase.AddListener(SetMoneyPopUp);
+
+        if (AppsFlyerObjectScript.Instance.Pro_Version == ProVersionStatus.True)
+        {
+            SetProVersionUI();
+        }
+
+        AppsFlyerObjectScript.Instance._OnProVersionPurchased.AddListener(SetProVersionUI);
     }
 
     private void OnDestroy()
@@ -77,6 +104,70 @@ public class MainMenuManager : MonoBehaviour
         //m_simpleScrollSnap.onNearestPanelChanged.RemoveListener(SetUIElementsForCurrentCarItem);
         //Buyer.m_OnSuccessfulPurchase.RemoveListener(delegate { SetUIElementsForCurrentCarItem(m_currentScrollSnapItemIndex); });
         //Buyer.m_OnUnSuccessfulPurchase.RemoveListener(SetMoneyPopUp);
+
+        AppsFlyerObjectScript.Instance._OnProVersionPurchased.RemoveListener(SetProVersionUI);
+    }
+
+    public void CloseProVersionPreview()
+    {
+        _previewForProVersion.SetActive(false);
+    }
+
+    public void SetProVersionUI()
+    {
+        if (!PreviewForProVersionShown)
+        {
+            PreviewForProVersionShown = true;
+            _previewForProVersion.SetActive(true);
+        }
+
+        _bannerForProVersion.SetActive(true);
+        _cancelProVersionButton.SetActive(true);
+    }
+
+    public void CloseProVersionUI()
+    {
+        _previewForProVersion.SetActive(false);
+        _bannerForProVersion.SetActive(false);
+        _cancelProVersionButton.SetActive(false);
+    }
+
+    public void CancelProVersionButton()
+    {
+        _cancelProVersionScreen.SetActive(true);
+        _cancelProVersionText_1.SetActive(true);
+        _cancelProVersionText_2.SetActive(false);
+    }
+
+    public void CancelProVersionYesButton()
+    {
+        _cancelProVersionText_1.SetActive(false);
+        _cancelProVersionText_2.SetActive(true);
+    }
+
+    public void CancelProVersionNoButton()
+    {
+        _cancelProVersionScreen.SetActive(false);
+    }
+
+    public void CancelProVersionOkButton()
+    {
+        AppsFlyerObjectScript.Instance.CancelProVersion();
+        CloseProVersionUI();
+
+        _cancelProVersionScreen.SetActive(false);
+    }
+
+    public void ContactUsButton()
+    {
+        if (AppsFlyerObjectScript.Instance.Pro_Version == ProVersionStatus.True)
+        {
+            Application.OpenURL("mailto:s");
+        }
+        else
+        {
+            Application.OpenURL("mailto:i");
+        }
     }
 
     private void SetCurrencyCounter(int countOfCurrency)

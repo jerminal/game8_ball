@@ -1,18 +1,18 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-//using Firebase.Analytics;
+using Firebase.Analytics;
 using Facebook.Unity;
-using AppsFlyerSDK;
 using System;
 using System.Globalization;
-//using GameAnalyticsSDK;
+using AppsFlyerSDK;
 
 public class AnalyticsManager : MonoBehaviour
 {
-    public static AnalyticsManager Instance;
+    [SerializeField] private string _tenjinKey;
+    //BaseTenjin tenjinInstance;
 
-    //private Amplitude amplitude;
+    public static AnalyticsManager Instance;
 
     void Awake()
     {
@@ -28,56 +28,50 @@ public class AnalyticsManager : MonoBehaviour
         DontDestroyOnLoad(this);
 
         InitializeFacebook();
-        //InitializeAmplitude();
-
-        //Firebase.FirebaseApp.CheckAndFixDependenciesAsync().ContinueWith(task => {
-        //    var dependencyStatus = task.Result;
-        //    if (dependencyStatus == Firebase.DependencyStatus.Available)
-        //    {
-        //        // Create and hold a reference to your FirebaseApp,
-        //        // where app is a Firebase.FirebaseApp property of your application class.
-        //        var app = Firebase.FirebaseApp.DefaultInstance;
-
-        //        // Set a flag here to indicate whether Firebase is ready to use by your app.
-        //    }
-        //    else
-        //    {
-        //        UnityEngine.Debug.LogError(System.String.Format(
-        //          "Could not resolve all Firebase dependencies: {0}", dependencyStatus));
-        //        // Firebase Unity SDK is not safe to use here.
-        //    }
-        //});
-
-        //AppMetrica Init?        
     }
 
     private void Start()
     {
-        //GameAnalytics.Initialize();
+        InitializeFirebase();
+        //TenjinConnect();
 
-        //BaseTenjin instance = Tenjin.getInstance("FTNSVXSVBJYARJM4HPHM8X9PYIPDWO1V");
-        //instance.Connect();
-
-        //DateTimeFormatInfo dfi = DateTimeFormatInfo.CurrentInfo;
-        //DateTime today = new DateTime();
-        //today = DateTime.Today;
-        //Calendar cal = dfi.Calendar;
-
-        //amplitude.setOnceUserProperty("cohort_day", cal.GetDayOfYear(today));
-        //amplitude.setOnceUserProperty("cohort_week", cal.GetWeekOfYear(today, dfi.CalendarWeekRule, dfi.FirstDayOfWeek));
-        //amplitude.setOnceUserProperty("cohort_month", cal.GetMonth(today));
-
-        //amplitude.setOnceUserProperty("user_type", "sandbox");
-
-        ////marketing_source
+        AppsFlyerObjectScript.Instance._OnLogAnalyticsEvent.AddListener(LogEventFromAF);
     }
 
-    //private void InitializeAmplitude()
+    private void OnDestroy()
+    {
+        AppsFlyerObjectScript.Instance._OnLogAnalyticsEvent.RemoveListener(LogEventFromAF);
+    }
+
+    //void OnApplicationPause(bool pauseStatus)
     //{
-    //    amplitude = Amplitude.Instance;
-    //    amplitude.logging = true;
-    //    amplitude.init("48c67f2fafd4a434cc286cf1e4cb9c95");
+    //    if (!pauseStatus)
+    //    {
+    //        TenjinConnect();
+    //    }
     //}
+
+    private static void InitializeFirebase()
+    {
+        Firebase.FirebaseApp.CheckAndFixDependenciesAsync().ContinueWith(task =>
+        {
+            var dependencyStatus = task.Result;
+            if (dependencyStatus == Firebase.DependencyStatus.Available)
+            {
+                // Create and hold a reference to your FirebaseApp,
+                // where app is a Firebase.FirebaseApp property of your application class.
+                var app = Firebase.FirebaseApp.DefaultInstance;
+
+                // Set a flag here to indicate whether Firebase is ready to use by your app.
+            }
+            else
+            {
+                UnityEngine.Debug.LogError(System.String.Format(
+                  "Could not resolve all Firebase dependencies: {0}", dependencyStatus));
+                // Firebase Unity SDK is not safe to use here.
+            }
+        });
+    }
 
     private void InitializeFacebook()
     {
@@ -87,7 +81,6 @@ public class AnalyticsManager : MonoBehaviour
         }
         else
         {
-            //Handle FB.Init
             FB.Init(() =>
             {
                 FB.ActivateApp();
@@ -95,14 +88,21 @@ public class AnalyticsManager : MonoBehaviour
         }
     }
 
+    //public void TenjinConnect()
+    //{
+    //    tenjinInstance = Tenjin.getInstance(_tenjinKey);
+
+    //    // Sends install/open event to Tenjin
+    //    tenjinInstance.Connect();
+    //}
+
     public void LogEvent(string eventName)
     {
-        Debug.Log("Event was logged: " + eventName);
-        //FirebaseAnalytics.LogEvent(eventName);
+        //Debug.Log("Event was logged: " + eventName);
+        FirebaseAnalytics.LogEvent(eventName);
         FB.LogAppEvent(eventName);
-        //amplitude.logEvent(eventName);
-        //GameAnalytics.NewDesignEvent(eventName);
         AppMetrica.Instance.ReportEvent(eventName);
+        //tenjinInstance.SendEvent(eventName);
         AppsFlyer.sendEvent(eventName, new Dictionary<string, string>());
     }
 
@@ -111,16 +111,39 @@ public class AnalyticsManager : MonoBehaviour
         var parameters = new Dictionary<string, object>();
         parameters[eventKey] = eventValue;
 
-        //FirebaseAnalytics.LogEvent(eventName, eventKey, eventValue);
+        FirebaseAnalytics.LogEvent(eventName, eventKey, eventValue);
         FB.LogAppEvent(eventName, null, parameters);
-        //amplitude.logEvent(eventName, parameters);
         AppMetrica.Instance.ReportEvent(eventName, parameters);
-
-        //var parametersAF = new Dictionary<string, string>();
-        //parametersAF[eventKey] = eventValue.ToString();
-
-        //AppsFlyer.sendEvent(eventName, parametersAF);
+        //tenjinInstance.SendEvent(eventName, eventValue.ToString());
         AppsFlyer.sendEvent(eventName + "_" + eventKey + "_" + eventValue, new Dictionary<string, string>());
+    }
+
+    public void LogEventPurchase(float price, string currency)
+    {
+        FB.LogPurchase(price, currency);
+        FirebaseAnalytics.LogEvent(FirebaseAnalytics.EventPurchase);
+        AppMetrica.Instance.ReportEvent("Purchased");
+
+        Dictionary<string, string> eventValues = new Dictionary<string, string>();
+        eventValues.Add(AFInAppEvents.CURRENCY, currency);
+        eventValues.Add(AFInAppEvents.REVENUE, price.ToString());
+        //eventValues.Add("af_quantity", "1");
+        //AppsFlyer.sendEvent(AFInAppEvents.PURCHASE, eventValues);
+        AppsFlyer.sendEvent(AFInAppEvents.PURCHASE, new Dictionary<string, string>());
+    }
+
+    public void LogEventStartTrial()
+    {
+        FB.LogAppEvent("StartTrial");
+        FirebaseAnalytics.LogEvent("StartTrial");
+        AppMetrica.Instance.ReportEvent("StartTrial");
+
+        //AppsFlyer.sendEvent("af_start_trial", new Dictionary<string, string>());
+    }
+
+    private void LogEventFromAF(string name)
+    {
+        LogEvent(name);
     }
 
     //public void LogEventWithPropertyString(string eventName, string eventKey, string eventValue)
@@ -132,9 +155,33 @@ public class AnalyticsManager : MonoBehaviour
     //    parameters_strings[eventKey] = eventValue;
 
     //    FirebaseAnalytics.LogEvent(eventName, eventKey, eventValue);
-    //    FB.LogAppEvent(eventName, null, parameters);
-    //    amplitude.logEvent(eventName, parameters);
-    //    //AppsFlyer.trackRichEvent(eventName, parameters_strings);
-    //    //
+    //    FB.LogAppEvent(eventName, null, parameters);//    
+    //}
+
+    //public void LogCompleteTutorialEvent()
+    //{
+    //    if (!PlayerPrefs.HasKey("CompletedTutorial"))
+    //    {
+    //        PlayerPrefs.SetInt("CompletedTutorial", 1);
+    //        FB.LogAppEvent(AppEventName.CompletedTutorial);
+    //    }
+    //}
+
+    //public void LogAchieveLevelEvent()
+    //{
+    //    if (!PlayerPrefs.HasKey("AchievedLevel"))
+    //    {
+    //        PlayerPrefs.SetInt("AchievedLevel", 1);
+    //        FB.LogAppEvent(AppEventName.AchievedLevel);
+    //    }
+    //}
+
+    //public void LogUnlockAchievementEvent()
+    //{
+    //    if (!PlayerPrefs.HasKey("UnlockedAchievement"))
+    //    {
+    //        PlayerPrefs.SetInt("UnlockedAchievement", 1);
+    //        FB.LogAppEvent(AppEventName.UnlockedAchievement);
+    //    }
     //}
 }

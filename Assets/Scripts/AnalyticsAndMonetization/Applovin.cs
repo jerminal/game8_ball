@@ -33,12 +33,33 @@ public class Applovin : MonoBehaviour
 
     string rewardedId = "?";
     int rewardedRetryAttempt;
-    
+
+    private bool NoAds
+    {
+        get
+        {
+            return PlayerPrefs.HasKey("NoAds");
+        }
+        set
+        {
+            PlayerPrefs.SetInt("NoAds", 1);
+        }
+    }
+
     private void Start()
     {
         InitializeInterstitialAds();
         //InitializeRewardedAds();
-    }    
+
+        AppsFlyerObjectScript.Instance._OnProVersionPurchased.AddListener(RemoveAds);
+        AppsFlyerObjectScript.Instance._OnProVersionCanceled.AddListener(CloseNoAds);
+    }
+
+    private void OnDestroy()
+    {
+        AppsFlyerObjectScript.Instance._OnProVersionPurchased.RemoveListener(RemoveAds);
+        AppsFlyerObjectScript.Instance._OnProVersionCanceled.RemoveListener(CloseNoAds);
+    }
 
     public void InitializeInterstitialAds()
     {
@@ -90,7 +111,7 @@ public class Applovin : MonoBehaviour
 
     public void ShowInterstitial()
     {
-        if (MaxSdk.IsInterstitialReady(interstitialId))
+        if (MaxSdk.IsInterstitialReady(interstitialId) && !NoAds)
         {
             MaxSdk.ShowInterstitial(interstitialId);
 
@@ -168,5 +189,19 @@ public class Applovin : MonoBehaviour
 
             //AnalyticsManager.Instance.LogEvent("SkinRewarded");        
         }
+    }
+
+    ///////////////////////////
+
+    public void RemoveAds()
+    {
+        NoAds = true;
+        //MaxSdk.HideBanner(bannerAdUnitId);
+    }
+
+    public void CloseNoAds()
+    {
+        PlayerPrefs.DeleteKey("NoAds");
+        //MaxSdk.ShowBanner(bannerAdUnitId);
     }
 }
