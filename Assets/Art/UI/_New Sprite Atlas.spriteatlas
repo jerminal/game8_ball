@@ -33,6 +33,18 @@ SpriteAtlas:
       m_Overridden: 1
       m_AndroidETC2FallbackOverride: 0
       m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    - serializedVersion: 3
+      m_BuildTarget: iPhone
+      m_MaxTextureSize: 4096
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: 51
+      m_TextureCompression: 1
+      m_CompressionQuality: 100
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 1
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
     packingSettings:
       serializedVersion: 2
       padding: 4
@@ -45,7 +57,7 @@ SpriteAtlas:
     packables:
     - {fileID: 102900000, guid: a27f0b8b37a4a66469daa1ca1ac12fdb, type: 3}
     - {fileID: 102900000, guid: 04afb21fbe80b4a4d998dfc483f30f01, type: 3}
-    totalSpriteSurfaceArea: 12980822
+    totalSpriteSurfaceArea: 12351365
     bindAsDefault: 1
     isAtlasV2: 0
     cachedData: {fileID: 0}
@@ -57,11 +69,15 @@ SpriteAtlas:
   - {fileID: 21300000, guid: e784a941aded6284f8b137a9f976cd65, type: 3}
   - {fileID: 21300000, guid: c212d0d1385ac5e4189f465ff2a1b9f7, type: 3}
   - {fileID: 21300000, guid: 27fba3e16a1988149ae198c8b68ac6a3, type: 3}
+  - {fileID: 21300000, guid: 2d7674e15c15be447ba7dc5df4dfcac8, type: 3}
   - {fileID: 21300000, guid: b242d7a2ddd121945958bf39af91d26f, type: 3}
   - {fileID: 21300000, guid: 6cfea8739d1433340aa61597e52c6fb2, type: 3}
   - {fileID: 21300000, guid: cb947dc41af98d342969f505b93368c7, type: 3}
   - {fileID: 21300000, guid: 382caa550f426bc47ba48600d6733d47, type: 3}
   - {fileID: 21300000, guid: 3a9366a5a598fa946aa55b18c952abec, type: 3}
+  - {fileID: 21300000, guid: 14b5f9a5d4190c649a800f2d6ccfc3d1, type: 3}
+  - {fileID: 21300000, guid: 8da86ea5e7716b74a8b7f44687e7a4e6, type: 3}
+  - {fileID: 21300000, guid: 659651e5a9f59fc4bb8e2d36dc25d942, type: 3}
   - {fileID: 21300000, guid: 1c33f696ed174b34aa0726ab5540f02a, type: 3}
   - {fileID: 21300000, guid: 3d8e51b6508914245b8b096bf7a297cc, type: 3}
   - {fileID: 21300000, guid: 20aa33d6c2d269b44b287d4f2f8a2a18, type: 3}
@@ -79,6 +95,7 @@ SpriteAtlas:
   - {fileID: 21300000, guid: 8180aa1cb5e769246a06789a31220106, type: 3}
   - {fileID: 21300000, guid: c017175cdcf2ae145ad3d03a64b92733, type: 3}
   - {fileID: 21300000, guid: 19e93c5ca12e2af42bfa9bdbac397f38, type: 3}
+  - {fileID: 21300000, guid: af56b18cbfea3eb49adae9c73b4763fe, type: 3}
   - {fileID: 21300000, guid: 338eaefca9c437e4d92343c5c17b4c46, type: 3}
   - {fileID: 21300000, guid: f981a97e15718704db0ec6c764b016d1, type: 3}
   - {fileID: 21300000, guid: c408cdae3447069408efcf1afc13cb8f, type: 3}
@@ -87,6 +104,7 @@ SpriteAtlas:
   - {fileID: 21300000, guid: 9a5bc0bf0638ea54fbb98e2575940708, type: 3}
   - {fileID: 21300000, guid: ad8de8bf28601ab4db7d65d9a9fb327f, type: 3}
   - {fileID: 21300000, guid: 85ebbcdf962c5094eb58136e1bab35c9, type: 3}
+  - {fileID: 21300000, guid: af39afdfdcea5214fa6526dcbc0aacda, type: 3}
   m_PackedSpriteNamesToIndex:
   - next
   - resume
@@ -94,11 +112,15 @@ SpriteAtlas:
   - level
   - arrow
   - vibr
+  - Welcom
   - Inactive_star
   - n-vibr
   - coin finish
   - bg_full
   - list-level
+  - Pro version
+  - button_2
+  - Back
   - back-car
   - try again
   - hold
@@ -116,6 +138,7 @@ SpriteAtlas:
   - Active_star
   - no
   - list-play
+  - button_1
   - list back
   - edit
   - setting-list
@@ -124,6 +147,7 @@ SpriteAtlas:
   - ok
   - menu
   - coin
+  - box
   m_RenderDataMap: {}
   m_Tag: _New Sprite Atlas
   m_IsVariant: 0
