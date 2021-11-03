@@ -135,7 +135,7 @@ namespace DanielLochner.Assets.SimpleScrollSnap
                 throw new Exception("Invalid configuration.");
             }            
             
-            CurrentPanel = TargetPanel = NearestPanel = FindObjectOfType<MainMenuManager>().DetermineIndexOfMostExpensiveCarItemFromAffordable();
+            CurrentPanel = TargetPanel = NearestPanel = FindObjectOfType<MainMenuManagerSc>().DetermineIndexOfMostExpensiveCarItemFromAffordable();
 
             //
         }

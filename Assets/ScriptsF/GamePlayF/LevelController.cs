@@ -70,7 +70,7 @@ public class LevelController : MonoBehaviour
         InstantiatePlayer();
 
         m_levelCountOfCoins = GameObject.FindGameObjectsWithTag("Coin").Length;
-        Wallet.Currency = 0;
+        WalletSc.Currency = 0;
     }
 
     void Start()
@@ -84,7 +84,7 @@ public class LevelController : MonoBehaviour
 
         m_defaultCameraRotation = m_currentCheckPoint.rotation.eulerAngles.y;
 
-        AnalyticsManager.Instance.LogEventWithPropertyInt("LevelStart", "Number", LevelManager.Instance.GetCurrentLevelNumber());
+        AnalyticsManagerSc.Instance.LogEventWithPropertyInt("LevelStart", "Number", LevelManagerSc.Instance.GetCurrentLevelNumber());
 
         GameController.Instance.m_OnContinueGameplayAfterLosing.AddListener(SetPlayerPositionInCheckPoint);
         GameController.Instance.m_OnGameEnd.AddListener(CompleteLevel);
@@ -111,9 +111,9 @@ public class LevelController : MonoBehaviour
     {
         AttemptCounter++;
         
-        if (LevelManager.Instance.GetCurrentLevelNumber() != 1 && AttemptCounter > 2)
+        if (LevelManagerSc.Instance.GetCurrentLevelNumber() != 1 && AttemptCounter > 2)
         {
-            Applovin.Instance.ShowInterstitial();
+            ApplovinManager.Instance.ShowInterstitial();
         }
 
         m_player.transform.position = m_currentCheckPoint.position;
@@ -129,7 +129,7 @@ public class LevelController : MonoBehaviour
     {
         if (isWin)
         {
-            LevelManager.Instance.m_OnLevelCompleted.Invoke();
+            LevelManagerSc.Instance.m_OnLevelCompleted.Invoke();
             //CalculateCountOfStars();
             //add level coins to wallet?
         }        
@@ -153,9 +153,9 @@ public class LevelController : MonoBehaviour
             countOfStars = 3;
         }
 
-        if (!PlayerPrefs.HasKey("Level" + LevelManager.Instance.GetCurrentLevelNumber()))
+        if (!PlayerPrefs.HasKey("Level" + LevelManagerSc.Instance.GetCurrentLevelNumber()))
         {
-            PlayerPrefs.SetInt("Level" + LevelManager.Instance.GetCurrentLevelNumber(), countOfStars);            
+            PlayerPrefs.SetInt("Level" + LevelManagerSc.Instance.GetCurrentLevelNumber(), countOfStars);            
         }
 
         return countOfStars;

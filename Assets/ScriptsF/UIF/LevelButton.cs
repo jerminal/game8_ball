@@ -10,16 +10,16 @@ public class LevelButton : MonoBehaviour
     [SerializeField] private GameObject[] m_stars;
     private Button m_button;
     private int m_buttonNumber;
-    private MainMenuManager m_mainMenuManager;
+    private MainMenuManagerSc m_mainMenuManager;
 
     private void Start()
     {
-        m_mainMenuManager = FindObjectOfType<MainMenuManager>();
+        m_mainMenuManager = FindObjectOfType<MainMenuManagerSc>();
 
         m_button = GetComponent<Button>();
         m_buttonNumber = Int32.Parse(GetComponentInChildren<TMP_Text>().text);
 
-        m_button.interactable = m_buttonNumber <= LevelManager.Instance.FrontLevelNumber;
+        m_button.interactable = m_buttonNumber <= LevelManagerSc.Instance.FrontLevelNumber;
 
         SetStars();
 
@@ -33,8 +33,8 @@ public class LevelButton : MonoBehaviour
 
     private void SetTargetLevelNumber()//
     {
-        LevelManager.Instance.TargetLevelNumber = m_buttonNumber;
-        LevelManager.Instance.LoadTargetLevel();
+        LevelManagerSc.Instance.TargetLevelNumber = m_buttonNumber;
+        LevelManagerSc.Instance.LoadTargetLevel();
 
         //m_mainMenuManager.SetTargetLevelNumberButton();
     }

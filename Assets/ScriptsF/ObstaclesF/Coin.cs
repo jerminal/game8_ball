@@ -8,7 +8,7 @@ public class Coin : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            Wallet.ChangeCurrencyCount(1);
+            WalletSc.ChangeCurrencyCount(1);
             FindObjectOfType<LevelController>().CounterOfCollectedCoins++;
 
             GetComponentInParent<FXController>().PlayFX();

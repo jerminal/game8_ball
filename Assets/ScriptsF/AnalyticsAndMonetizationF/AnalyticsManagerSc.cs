@@ -7,12 +7,16 @@ using System;
 using System.Globalization;
 using AppsFlyerSDK;
 
-public class AnalyticsManager : MonoBehaviour
+public class AnalyticsManagerSc : MonoBehaviour
 {
+    /// <summary>
+    /// ////////////////
+    /// </summary>
+
     [SerializeField] private string _tenjinKey;
     //BaseTenjin tenjinInstance;
 
-    public static AnalyticsManager Instance;
+    public static AnalyticsManagerSc Instance;
 
     void Awake()
     {

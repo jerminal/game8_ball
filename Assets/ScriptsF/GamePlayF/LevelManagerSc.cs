@@ -5,9 +5,13 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.Events;
 
-public class LevelManager : MonoBehaviour
+public class LevelManagerSc : MonoBehaviour
 {
-    public static LevelManager Instance { get; private set; }
+    /// <summary>
+    /// /////////////
+    /// </summary>
+
+    public static LevelManagerSc Instance { get; private set; }
 
     private void Awake()
     {
@@ -76,7 +80,7 @@ public class LevelManager : MonoBehaviour
 
     public int GetCurrentLevelNumber()
     {
-        return Int32.Parse(SceneManager.GetActiveScene().name.Substring(5));
+        return Int32.Parse(SceneManager.GetActiveScene().name.Substring(6));
     }
 
     private IEnumerator LoadScene(string name, bool isAsync)
@@ -99,7 +103,7 @@ public class LevelManager : MonoBehaviour
     
     public void LoadMainMenu()
     {
-        StartCoroutine(LoadScene("MainMenu", false));
+        StartCoroutine(LoadScene("_MainMenu", false));
     }
 
     public void RestartCurrentLevel()
@@ -130,6 +134,6 @@ public class LevelManager : MonoBehaviour
             m_targetLevelNumber = FrontLevelNumber;
         }
 
-        StartCoroutine(LoadScene("Level" + m_targetLevelNumber, false));
+        StartCoroutine(LoadScene("_Level" + m_targetLevelNumber, false));
     }     
 }

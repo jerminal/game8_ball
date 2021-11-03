@@ -3,28 +3,32 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
-public class Buyer : MonoBehaviour
+public class BuyerSc : MonoBehaviour
 {
+    /// <summary>
+    /// /////////
+    /// </summary>
+
     public static UnityEvent m_OnSuccessfulPurchase = new UnityEvent();
     public static UnityEvent m_OnUnSuccessfulPurchase = new UnityEvent();
 
     private void Start()
     {
-        MainMenuManager.m_OnTryBuyCarItem.AddListener(TryBuyItem);
+        MainMenuManagerSc.m_OnTryBuyCarItem.AddListener(TryBuyItem);
     }
 
     private void OnDestroy()
     {
-        MainMenuManager.m_OnTryBuyCarItem.RemoveListener(TryBuyItem);
+        MainMenuManagerSc.m_OnTryBuyCarItem.RemoveListener(TryBuyItem);
     }
 
     private void TryBuyItem<T>(T obj) where T : IBuyable
     {
         int price = obj.GetPrice();
 
-        if (price <= Wallet.Currency && !obj.PlayerAccessibility)
+        if (price <= WalletSc.Currency && !obj.PlayerAccessibility)
         {
-            Wallet.ChangeCurrencyCount(- price);
+            WalletSc.ChangeCurrencyCount(- price);
             obj.PlayerAccessibility = true;
             m_OnSuccessfulPurchase.Invoke();
         }

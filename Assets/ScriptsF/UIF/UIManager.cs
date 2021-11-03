@@ -33,16 +33,16 @@ public class UIManager : MonoBehaviour
     {
         m_levelController = FindObjectOfType<LevelController>();
 
-        SetCurrencyCounter(Wallet.Currency);
+        SetCurrencyCounter(WalletSc.Currency);
 
-        Wallet.m_OnCurrencyCountChange.AddListener(SetCurrencyCounter);
+        WalletSc.m_OnCurrencyCountChange.AddListener(SetCurrencyCounter);
         GameController.Instance.m_OnGameEnd.AddListener(ShowEndOfGame);
         CheckPoint.m_OnCheckPointEnter.AddListener(SetInfoCheckPoint);
     }
 
     private void OnDestroy()
     {
-        Wallet.m_OnCurrencyCountChange.RemoveListener(SetCurrencyCounter);
+        WalletSc.m_OnCurrencyCountChange.RemoveListener(SetCurrencyCounter);
         GameController.Instance.m_OnGameEnd.RemoveListener(ShowEndOfGame);
         CheckPoint.m_OnCheckPointEnter.RemoveListener(SetInfoCheckPoint);
     }
@@ -72,7 +72,7 @@ public class UIManager : MonoBehaviour
 
     private void SetLevelCompletedText()
     {
-        m_levelCompletedText.text = "LEVEL " + LevelManager.Instance.GetCurrentLevelNumber() + " COMPLETED";
+        m_levelCompletedText.text = "LEVEL " + LevelManagerSc.Instance.GetCurrentLevelNumber() + " COMPLETED";
     }
 
     //private void SetRewardText()
@@ -107,14 +107,14 @@ public class UIManager : MonoBehaviour
     {
         GameController.Instance.SetPause(false);
 
-        LevelManager.Instance.LoadMainMenu();
+        LevelManagerSc.Instance.LoadMainMenu();
     }
 
     public void NextLevelButton()
     {
         GameController.Instance.SetPause(false);
 
-        LevelManager.Instance.LoadTargetLevel();
+        LevelManagerSc.Instance.LoadTargetLevel();
     }
 
     public void PauseButton()

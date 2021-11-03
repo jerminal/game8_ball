@@ -17,7 +17,7 @@ public class ProVersionServerRequester : MonoBehaviour
 
     public void ProVersionCancelRequest()
     {
-        AnalyticsManager.Instance.LogEvent("pro_sub_cancel");
+        AnalyticsManagerSc.Instance.LogEvent("pro_sub_cancel");
 
         StartCoroutine(ProVersionCancelPostRequest("https://a"));
     }

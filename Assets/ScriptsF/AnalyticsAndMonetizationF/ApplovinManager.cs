@@ -3,9 +3,13 @@ using System.Collections.Generic;
 using UnityEngine;
 using System;
 
-public class Applovin : MonoBehaviour
+public class ApplovinManager : MonoBehaviour
 {
-    public static Applovin Instance;    
+    /// <summary>
+    /// ////////////////
+    /// </summary>
+
+    public static ApplovinManager Instance;    
 
     void Awake()
     {
@@ -115,7 +119,7 @@ public class Applovin : MonoBehaviour
         {
             MaxSdk.ShowInterstitial(interstitialId);
 
-            AnalyticsManager.Instance.LogEvent("Interstitial");
+            AnalyticsManagerSc.Instance.LogEvent("Interstitial");
         }
     }
 

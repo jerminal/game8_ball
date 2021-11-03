@@ -9,8 +9,12 @@ using DanielLochner.Assets.SimpleScrollSnap;
 
 public class BuyButtonEvent : UnityEvent<CarItem> { }
 
-public class MainMenuManager : MonoBehaviour
+public class MainMenuManagerSc : MonoBehaviour
 {
+    /// <summary>
+    /// /////////////////////////
+    /// </summary>
+
     [SerializeField] private GameObject m_mainPool;
     [SerializeField] private GameObject m_firstScreen;
     [SerializeField] private GameObject m_secondScreen;//
@@ -215,7 +219,7 @@ public class MainMenuManager : MonoBehaviour
     {
         m_garage.PlayerCurrentCarItemIndex = m_currentScrollSnapItemIndex;
 
-        LevelManager.Instance.LoadTargetLevel();
+        LevelManagerSc.Instance.LoadTargetLevel();
     }
 
     public void ChooseLevelButton()
@@ -276,7 +280,7 @@ public class MainMenuManager : MonoBehaviour
         {
             if (m_garage.m_carItems[i].GetPrice() > price
                 && !m_garage.m_carItems[i].PlayerAccessibility
-                && m_garage.m_carItems[i].GetPrice() <= Wallet.Currency)
+                && m_garage.m_carItems[i].GetPrice() <= WalletSc.Currency)
             {
                 price = m_garage.m_carItems[i].GetPrice();
                 index = i;

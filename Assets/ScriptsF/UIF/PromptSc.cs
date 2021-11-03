@@ -2,8 +2,12 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Prompt : MonoBehaviour
+public class PromptSc : MonoBehaviour
 {
+    /// <summary>
+    /// //////////
+    /// </summary>
+
     private void Start()
     {
         TapDetector.m_OnFirstTap.AddListener(SwitchOff);

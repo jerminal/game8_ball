@@ -5,8 +5,12 @@ using UnityEngine.Events;
 
 public class CurrencyChangeEvent : UnityEvent<int> { }
 
-public class Wallet : MonoBehaviour
+public class WalletSc : MonoBehaviour
 {
+    /// <summary>
+    /// ////////
+    /// </summary>
+
     public static CurrencyChangeEvent m_OnCurrencyCountChange = new CurrencyChangeEvent();
 
     public static int Currency
