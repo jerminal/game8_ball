@@ -16,9 +16,9 @@ MonoBehaviour:
   clientTokens:
   - 
   appIds:
-  - 198604275319394
+  - 1081201332685942
   appLabels:
-  - Ball's way
+  - Ball
   cookie: 1
   logging: 1
   status: 1

@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "599192540984",
+    "firebase_url": "https://ball-360b4-default-rtdb.firebaseio.com",
+    "project_id": "ball-360b4",
+    "storage_bucket": "ball-360b4.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:599192540984:android:334558cbeeafc2e6b0d3cd",
+        "android_client_info": {
+          "package_name": "com.ball.roller"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "599192540984-do29as1769qi02ulnt065chdfevc636l.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDdQJhCG6TuigYieAzxiyhcLamFgeXtBBY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "599192540984-do29as1769qi02ulnt065chdfevc636l.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "599192540984-dcu1jmde9p8i45aqvq5j53tsvuj7v8ig.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.ball.roller"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

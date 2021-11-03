@@ -15,8 +15,8 @@ MonoBehaviour:
   qualityServiceEnabled: 1
   sdkKey: XaO4GRZSAmQUgWWBxwUFJaKnitb2-Q0tdW5eJbtKu97s2uFM_hty40h827N7XU8EaUnX42X__ZRMf5AqkU5yCJ
   consentFlowEnabled: 1
-  consentFlowPrivacyPolicyUrl: 
-  consentFlowTermsOfServiceUrl: 
+  consentFlowPrivacyPolicyUrl: https://docs.google.com/document/d/1ou49lzHA-FD81uwBkSGYHUU_f2sSvvTa5-hi2bxvmNg
+  consentFlowTermsOfServiceUrl: https://docs.google.com/document/d/1eGIQ4J9-7qFO4MscIIuUZG5H3Myz-2eofVfUlpFlKUs
   userTrackingUsageDescriptionEn: This only uses device info for more interesting
     and relevant ads
   userTrackingUsageLocalizationEnabled: 1
@@ -32,5 +32,5 @@ MonoBehaviour:
     \uC81C\uACF5\uD558\uAE30 \uC704\uD574 \uAE30\uAE30 \uC815\uBCF4\uAC00 \uC0AC\uC6A9\uB429\uB2C8\uB2E4"
   userTrackingUsageDescriptionZhHans: "\u70B9\u51FB\\\"\u5141\u8BB8\\\"\u4EE5\u4F7F\u7528\u8BBE\u5907\u4FE1\u606F\u83B7\u5F97\u66F4\u52A0\u76F8\u5173\u7684\u5E7F\u544A\u5185\u5BB9"
   userTrackingUsageDescriptionZhHant: "\u9EDE\u64CA\\\"\u5141\u8A31\\\"\u4EE5\u4F7F\u7528\u8A2D\u5099\u4FE1\u606F\u7372\u5F97\u66F4\u52A0\u76F8\u95DC\u7684\u5EE3\u544A\u5167\u5BB9"
-  adMobAndroidAppId: ca-app-pub-4108490202480187~5913945118
+  adMobAndroidAppId: 1
   adMobIosAppId: ca-app-pub-4108490202480187~5913945118

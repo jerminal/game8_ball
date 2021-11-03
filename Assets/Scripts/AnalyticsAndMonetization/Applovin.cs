@@ -28,7 +28,7 @@ public class Applovin : MonoBehaviour
         MaxSdk.InitializeSdk();
     }
 
-    string interstitialId = "b24045f6f4e5b547";
+    string interstitialId = "3cd747799435f1dc";
     int interstitialRetryAttempt;
 
     string rewardedId = "?";
