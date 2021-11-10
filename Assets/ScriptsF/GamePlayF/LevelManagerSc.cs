@@ -28,7 +28,7 @@ public class LevelManagerSc : MonoBehaviour
     }
 
     public int m_availableLevelsCount;
-    private int m_targetLevelNumber;
+    //private int m_targetLevelNumber;
 
     public int FrontLevelNumber
     {
@@ -56,11 +56,11 @@ public class LevelManagerSc : MonoBehaviour
     {
         get
         {
-            return m_targetLevelNumber;
+            return PlayerPrefs.GetInt("TargetLevelNumber", 1);
         }
         set
         {
-            m_targetLevelNumber = value;
+            PlayerPrefs.SetInt("TargetLevelNumber", value);
         }
     }
 
@@ -71,11 +71,15 @@ public class LevelManagerSc : MonoBehaviour
     private void Start()
     {
         m_OnLevelCompleted.AddListener(OnLevelCompleted);
+        AppsFlyerObjectScript.Instance._OnProVersionPurchased.AddListener(OpenAllLevels);
+        AppsFlyerObjectScript.Instance._OnProVersionCanceled.AddListener(CloseLevels);
     }
 
     private void OnDestroy()
     {
         m_OnLevelCompleted.RemoveListener(OnLevelCompleted);
+        AppsFlyerObjectScript.Instance._OnProVersionPurchased.RemoveListener(OpenAllLevels);
+        AppsFlyerObjectScript.Instance._OnProVersionCanceled.RemoveListener(CloseLevels);
     }
 
     public int GetCurrentLevelNumber()
@@ -117,23 +121,37 @@ public class LevelManagerSc : MonoBehaviour
 
         if (currentLevelNumber < m_availableLevelsCount)
         {
-            FrontLevelNumber = currentLevelNumber + 1;//
-            m_targetLevelNumber = currentLevelNumber + 1;
+            TargetLevelNumber = currentLevelNumber + 1;
+
+            if (TargetLevelNumber > FrontLevelNumber)
+            {
+                FrontLevelNumber = TargetLevelNumber;
+            }            
         }
         else
         {
             int randomLevelNumber = UnityEngine.Random.Range(1, m_availableLevelsCount);
-            m_targetLevelNumber = randomLevelNumber;
+            TargetLevelNumber = randomLevelNumber;
         }
     }
 
     public void LoadTargetLevel()
     {
-        if (m_targetLevelNumber == 0)
-        {
-            m_targetLevelNumber = FrontLevelNumber;
-        }
+        //if (TargetLevelNumber == 0)
+        //{
+        //    TargetLevelNumber = FrontLevelNumber;
+        //}
 
-        StartCoroutine(LoadScene("_Level" + m_targetLevelNumber, false));
-    }     
+        StartCoroutine(LoadScene("_Level" + TargetLevelNumber, false));
+    }
+
+    private void OpenAllLevels()
+    {
+        FrontLevelNumber = m_availableLevelsCount;
+    }
+
+    private void CloseLevels()
+    {
+        FrontLevelNumber = TargetLevelNumber;
+    }
 }

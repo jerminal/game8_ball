@@ -84,6 +84,8 @@ public class AppsFlyerObjectScript : MonoBehaviour, IAppsFlyerConversionData
     public AnalyticsEvent _OnLogAnalyticsEvent = new AnalyticsEvent();
     public UnityEvent _OnSubscriptionIDNeedsCheck = new UnityEvent();//
 
+    public UnityEvent _OnDataReceived = new UnityEvent();
+
     private void Awake()
     {
         if (Instance == null)
@@ -156,6 +158,8 @@ public class AppsFlyerObjectScript : MonoBehaviour, IAppsFlyerConversionData
         {
             Pro_Version = ProVersionStatus.False;
         }
+
+        _OnDataReceived.Invoke();
     }
 
     public void onConversionDataFail(string error)

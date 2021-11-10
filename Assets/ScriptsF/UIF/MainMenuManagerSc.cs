@@ -166,11 +166,11 @@ public class MainMenuManagerSc : MonoBehaviour
     {
         if (AppsFlyerObjectScript.Instance.Pro_Version == ProVersionStatus.True)
         {
-            Application.OpenURL("mailto:s");
+            Application.OpenURL("mailto:inform@hesperus.ltd");
         }
         else
         {
-            Application.OpenURL("mailto:i");
+            Application.OpenURL("mailto:inform@hesperus.ltd");
         }
     }
 
