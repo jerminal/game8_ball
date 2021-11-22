@@ -32,10 +32,20 @@ public class ApplovinManager : MonoBehaviour
         MaxSdk.InitializeSdk();
     }
 
-    string interstitialId = "3cd747799435f1dc";
+    [SerializeField] private string _androidInterstitialId;
+    [SerializeField] private string _androidRewardedId1;
+    [SerializeField] private string _androidRewardedId2;
+    [SerializeField] private string _androidBannerAdUnitId;
+
+    [SerializeField] private string _iosInterstitialId;
+    [SerializeField] private string _iosRewardedId1;
+    [SerializeField] private string _iosRewardedId2;
+    [SerializeField] private string _iosBannerAdUnitId;
+
+    string interstitialId;
     int interstitialRetryAttempt;
 
-    string rewardedId = "?";
+    string rewardedId;
     int rewardedRetryAttempt;
 
     private bool NoAds
@@ -52,17 +62,32 @@ public class ApplovinManager : MonoBehaviour
 
     private void Start()
     {
+#if UNITY_ANDROID
+        interstitialId = _androidInterstitialId;
+        //rewardedId1 = _androidRewardedId1;
+        //rewardedId2 = _androidRewardedId2;
+        //bannerAdUnitId = _androidBannerAdUnitId;
+
+#elif UNITY_IOS
+        interstitialId = _iosInterstitialId;
+        //rewardedId1 = _iosRewardedId1;
+        //rewardedId2 = _iosRewardedId2;
+        //bannerAdUnitId = _iosBannerAdUnitId;
+#endif
+
         InitializeInterstitialAds();
         //InitializeRewardedAds();
 
         AppsFlyerObjectScript.Instance._OnProVersionPurchased.AddListener(RemoveAds);
         AppsFlyerObjectScript.Instance._OnProVersionCanceled.AddListener(CloseNoAds);
+        PurchaserScript.Instance.subscriptionAvailability.AddListener(SwitchNoAds);
     }
 
     private void OnDestroy()
     {
         AppsFlyerObjectScript.Instance._OnProVersionPurchased.RemoveListener(RemoveAds);
         AppsFlyerObjectScript.Instance._OnProVersionCanceled.RemoveListener(CloseNoAds);
+        PurchaserScript.Instance.subscriptionAvailability.RemoveListener(SwitchNoAds);
     }
 
     public void InitializeInterstitialAds()
@@ -207,5 +232,19 @@ public class ApplovinManager : MonoBehaviour
     {
         PlayerPrefs.DeleteKey("NoAds");
         //MaxSdk.ShowBanner(bannerAdUnitId);
+    }
+
+    ///////////////////////////
+
+    private void SwitchNoAds(bool isEnabled)
+    {
+        if (isEnabled)
+        {
+            RemoveAds();
+        }
+        else
+        {
+            CloseNoAds();
+        }
     }
 }

@@ -65,6 +65,10 @@ public class MainMenuManagerSc : MonoBehaviour
     [SerializeField] private GameObject _cancelProVersionText_1;
     [SerializeField] private GameObject _cancelProVersionText_2;
 
+    [Header("Subscription")]
+    //[SerializeField] private GameObject _bannerForPremiumVersion;
+    [SerializeField] private GameObject _subscriptionScreen;
+
     private bool PreviewForProVersionShown
     {
         get
@@ -100,6 +104,7 @@ public class MainMenuManagerSc : MonoBehaviour
         }
 
         AppsFlyerObjectScript.Instance._OnProVersionPurchased.AddListener(SetProVersionUI);
+        PurchaserScript.Instance.subscriptionAvailability.AddListener(SetPremiumVersionUI);
     }
 
     private void OnDestroy()
@@ -110,6 +115,7 @@ public class MainMenuManagerSc : MonoBehaviour
         //Buyer.m_OnUnSuccessfulPurchase.RemoveListener(SetMoneyPopUp);
 
         AppsFlyerObjectScript.Instance._OnProVersionPurchased.RemoveListener(SetProVersionUI);
+        PurchaserScript.Instance.subscriptionAvailability.RemoveListener(SetPremiumVersionUI);
     }
 
     public void CloseProVersionPreview()
@@ -162,16 +168,48 @@ public class MainMenuManagerSc : MonoBehaviour
         _cancelProVersionScreen.SetActive(false);
     }
 
+    private void SetPremiumVersionUI(bool isEnabled)
+    {
+        //_bannerForPremiumVersion.SetActive(isEnabled);
+        _subscriptionScreen.SetActive(!isEnabled);
+    }
+
+    public void BuySubscription()
+    {
+        PurchaserScript.Instance.BuySubscription();
+    }
+
+    public void RestorePurchasesBtn()
+    {
+        //AudioEngineScript.Instance.PlayButtonSound();
+
+        PurchaserScript.Instance.RestorePurchases();
+    }
+
     public void ContactUsButton()
     {
         if (AppsFlyerObjectScript.Instance.Pro_Version == ProVersionStatus.True)
         {
-            Application.OpenURL("mailto:inform@hesperus.ltd");
+            Application.OpenURL("mailto:support@roll-a-ball-race.com");
         }
         else
         {
             Application.OpenURL("mailto:inform@hesperus.ltd");
         }
+    }
+
+    public void PrivacyPolicyBtn()
+    {
+        //AudioEngineScript.Instance.PlayButtonSound();
+
+        Application.OpenURL("https://docs.google.com/document/d/1ou49lzHA-FD81uwBkSGYHUU_f2sSvvTa5-hi2bxvmNg/");
+    }
+
+    public void TermOfUsesBtn()
+    {
+        //AudioEngineScript.Instance.PlayButtonSound();
+
+        Application.OpenURL("https://docs.google.com/document/d/1eGIQ4J9-7qFO4MscIIuUZG5H3Myz-2eofVfUlpFlKUs");
     }
 
     private void SetCurrencyCounter(int countOfCurrency)

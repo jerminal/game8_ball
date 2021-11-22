@@ -73,6 +73,7 @@ public class LevelManagerSc : MonoBehaviour
         m_OnLevelCompleted.AddListener(OnLevelCompleted);
         AppsFlyerObjectScript.Instance._OnProVersionPurchased.AddListener(OpenAllLevels);
         AppsFlyerObjectScript.Instance._OnProVersionCanceled.AddListener(CloseLevels);
+        PurchaserScript.Instance.subscriptionAvailability.AddListener(SwitchLevelsAvailability);
     }
 
     private void OnDestroy()
@@ -80,6 +81,7 @@ public class LevelManagerSc : MonoBehaviour
         m_OnLevelCompleted.RemoveListener(OnLevelCompleted);
         AppsFlyerObjectScript.Instance._OnProVersionPurchased.RemoveListener(OpenAllLevels);
         AppsFlyerObjectScript.Instance._OnProVersionCanceled.RemoveListener(CloseLevels);
+        PurchaserScript.Instance.subscriptionAvailability.RemoveListener(SwitchLevelsAvailability);
     }
 
     public int GetCurrentLevelNumber()
@@ -153,5 +155,17 @@ public class LevelManagerSc : MonoBehaviour
     private void CloseLevels()
     {
         FrontLevelNumber = TargetLevelNumber;
+    }
+
+    private void SwitchLevelsAvailability(bool isEnabled)
+    {
+        if (isEnabled)
+        {
+            OpenAllLevels();
+        }
+        else
+        {
+            CloseLevels();
+        }
     }
 }
