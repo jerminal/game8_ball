@@ -102,6 +102,12 @@ public class AppsFlyerObjectScript : MonoBehaviour, IAppsFlyerConversionData
 
     void Start()
     {
+#if UNITY_ANDROID
+        devKey = "3mQcoP9LB7sYNspMbeddmR";
+#elif UNITY_IOS
+        devKey = "RXjBtpedAD9RkbRhqeiSHS";
+#endif
+
         // These fields are set from the editor so do not modify!
         //******************************//
         AppsFlyer.setIsDebug(isDebug);
