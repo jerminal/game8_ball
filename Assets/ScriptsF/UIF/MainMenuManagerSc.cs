@@ -170,6 +170,11 @@ public class MainMenuManagerSc : MonoBehaviour
 
     private void SetPremiumVersionUI(bool isEnabled)
     {
+        if (!isEnabled && AppsFlyerObjectScript.Instance.Pro_Version == ProVersionStatus.True)
+        {
+            return;
+        }
+
         //_bannerForPremiumVersion.SetActive(isEnabled);
         _subscriptionScreen.SetActive(!isEnabled);
     }

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Purchasing;
@@ -34,6 +35,7 @@ public class PurchaserScript : MonoBehaviour, IStoreListener
     public static PurchaserScript Instance;
 
     public SubscriptionAvailabilityEvent subscriptionAvailability = new SubscriptionAvailabilityEvent();
+    public UnityEvent _OnDataReceived = new UnityEvent();
 
     private void Awake()
     {
@@ -237,12 +239,10 @@ public class PurchaserScript : MonoBehaviour, IStoreListener
                     if (info.isSubscribed() == Result.False || info.isSubscribed() == Result.Unsupported)
                     {
                         _isSubscriptionAvailable = false;
-                        subscriptionAvailability.Invoke(false);
                     }
                     else if (info.isSubscribed() == Result.True)
                     {
                         _isSubscriptionAvailable = true;
-                        subscriptionAvailability.Invoke(true);
                     }
                     //
                     Debug.Log("SubInfo: " + info.getProductId().ToString());
@@ -251,6 +251,10 @@ public class PurchaserScript : MonoBehaviour, IStoreListener
                 }
             }
         }
+
+        StartCoroutine(SendSubscriptionAvailabilityEvent());
+
+        StartCoroutine(SendDataReceivedEvent());
     }
 
     public void OnPurchaseDeferred(Product product)
@@ -319,5 +323,19 @@ public class PurchaserScript : MonoBehaviour, IStoreListener
         // A product purchase attempt did not succeed. Check failureReason for more detail. Consider sharing 
         // this reason with the user to guide their troubleshooting actions.
         Debug.Log(string.Format("OnPurchaseFailed: FAIL. Product: '{0}', PurchaseFailureReason: {1}", product.definition.storeSpecificId, failureReason));
-    }    
+    }
+
+    private IEnumerator SendSubscriptionAvailabilityEvent()
+    {
+        yield return new WaitForSeconds(0.5f);
+
+        subscriptionAvailability.Invoke(_isSubscriptionAvailable);
+    }
+
+    private IEnumerator SendDataReceivedEvent()
+    {
+        yield return new WaitForSeconds(0.5f);
+
+        _OnDataReceived.Invoke();
+    }
 }

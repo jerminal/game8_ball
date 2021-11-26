@@ -129,6 +129,15 @@ public class AppsFlyerObjectScript : MonoBehaviour, IAppsFlyerConversionData
     // Mark AppsFlyer CallBacks
     public void onConversionDataSuccess(string conversionData)
     {
+        if (Pro_Version == ProVersionStatus.True)
+        {
+            StartCoroutine(SendProVersionEvent());
+
+            StartCoroutine(SendDataReceivedEvent());
+
+            return;
+        }
+
         AppsFlyer.AFLog("didReceiveConversionData", conversionData);
         Dictionary<string, object> conversionDataDictionary = AppsFlyer.CallbackStringToDictionary(conversionData);
 
@@ -165,7 +174,7 @@ public class AppsFlyerObjectScript : MonoBehaviour, IAppsFlyerConversionData
             Pro_Version = ProVersionStatus.False;
         }
 
-        _OnDataReceived.Invoke();
+        StartCoroutine(SendDataReceivedEvent());
     }
 
     public void onConversionDataFail(string error)
@@ -193,17 +202,24 @@ public class AppsFlyerObjectScript : MonoBehaviour, IAppsFlyerConversionData
         _OnProVersionCanceled.Invoke();
     }
 
-    private IEnumerator SendAnalyticsEvent(string eventName)
-    {
-        yield return new WaitForSeconds(3);
-
-        _OnLogAnalyticsEvent.Invoke(eventName);
-    }
-
     private IEnumerator SendProVersionEvent()
     {
         yield return new WaitForSeconds(0.5f);
 
         _OnProVersionPurchased.Invoke();
+    }
+
+    private IEnumerator SendDataReceivedEvent()
+    {
+        yield return new WaitForSeconds(0.5f);
+
+        _OnDataReceived.Invoke();
+    }
+
+    private IEnumerator SendAnalyticsEvent(string eventName)
+    {
+        yield return new WaitForSeconds(3);
+
+        _OnLogAnalyticsEvent.Invoke(eventName);
     }
 }
