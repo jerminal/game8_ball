@@ -8,9 +8,9 @@
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:599192540984:android:334558cbeeafc2e6b0d3cd",
+        "mobilesdk_app_id": "1:599192540984:android:305be3ce1a0550aeb0d3cd",
         "android_client_info": {
-          "package_name": "com.ball.roller"
+          "package_name": "com.testgame.ballsway"
         }
       },
       "oauth_client": [
