@@ -37,6 +37,8 @@ public class PurchaserScript : MonoBehaviour, IStoreListener
     public SubscriptionAvailabilityEvent subscriptionAvailability = new SubscriptionAvailabilityEvent();
     public UnityEvent _OnDataReceived = new UnityEvent();
 
+    public string initData;
+
     private void Awake()
     {
         if (Instance == null)
@@ -255,6 +257,8 @@ public class PurchaserScript : MonoBehaviour, IStoreListener
         StartCoroutine(SendSubscriptionAvailabilityEvent());
 
         StartCoroutine(SendDataReceivedEvent());
+
+        initData = "Done: " + _isSubscriptionAvailable.ToString();
     }
 
     public void OnPurchaseDeferred(Product product)

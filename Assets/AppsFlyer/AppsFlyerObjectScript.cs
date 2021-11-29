@@ -86,6 +86,8 @@ public class AppsFlyerObjectScript : MonoBehaviour, IAppsFlyerConversionData
 
     public UnityEvent _OnDataReceived = new UnityEvent();
 
+    public string convData;
+
     private void Awake()
     {
         if (Instance == null)
@@ -129,6 +131,8 @@ public class AppsFlyerObjectScript : MonoBehaviour, IAppsFlyerConversionData
     // Mark AppsFlyer CallBacks
     public void onConversionDataSuccess(string conversionData)
     {
+        convData = conversionData;//test
+
         if (Pro_Version == ProVersionStatus.True)
         {
             StartCoroutine(SendProVersionEvent());
