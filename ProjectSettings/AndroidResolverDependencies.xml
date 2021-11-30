@@ -16,7 +16,7 @@
     <package>com.applovin.mediation:tapjoy-adapter:12.8.1.0</package>
     <package>com.applovin.mediation:unityads-adapter:3.7.5.1</package>
     <package>com.applovin.mediation:vungle-adapter:6.10.2.0</package>
-    <package>com.applovin:applovin-sdk:10.3.3</package>
+    <package>com.applovin:applovin-sdk:10.3.5</package>
     <package>com.appsflyer:af-android-sdk:6.3.2</package>
     <package>com.appsflyer:unity-wrapper:6.3.2</package>
     <package>com.facebook.android:facebook-applinks:[9.0, 10)</package>

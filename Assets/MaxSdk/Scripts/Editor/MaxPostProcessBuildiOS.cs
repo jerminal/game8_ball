@@ -60,6 +60,7 @@ namespace AppLovinMax.Scripts.Editor
                 var dynamicLibraryPathsToEmbed = new List<string>(2);
                 dynamicLibraryPathsToEmbed.Add(Path.Combine("Pods/", "HyprMX/HyprMX.xcframework"));
                 dynamicLibraryPathsToEmbed.Add(Path.Combine("Pods/", "smaato-ios-sdk/vendor/OMSDK_Smaato.xcframework"));
+                dynamicLibraryPathsToEmbed.Add(Path.Combine("Pods/", "FBSDKCoreKit_Basics/XCFrameworks/FBSDKCoreKit_Basics.xcframework"));
                 if (ShouldEmbedSnapSdk())
                 {
                     dynamicLibraryPathsToEmbed.Add(Path.Combine("Pods/", "SAKSDK/SAKSDK.framework"));
@@ -299,7 +300,7 @@ namespace AppLovinMax.Scripts.Editor
             var plist = new PlistDocument();
             plist.ReadFromFile(plistPath);
 
-            plist.root.SetString("NSAdvertisingAttributionReportEndpoint", AppLovinAdvertisingAttributionEndpoint);
+            SetAttributionReportEndpointIfNeeded(plist);
 
 #if UNITY_2018_2_OR_NEWER
             EnableVerboseLoggingIfNeeded(plist);
@@ -307,8 +308,28 @@ namespace AppLovinMax.Scripts.Editor
             EnableConsentFlowIfNeeded(plist);
             AddSkAdNetworksInfoIfNeeded(plist);
             UpdateAppTransportSecuritySettingsIfNeeded(plist);
+            AddSnapAppStoreAppIdIfNeeded(plist);
 
             plist.WriteToFile(plistPath);
+        }
+
+        private static void SetAttributionReportEndpointIfNeeded(PlistDocument plist)
+        {
+            if (AppLovinSettings.Instance.SetAttributionReportEndpoint)
+            {
+                plist.root.SetString("NSAdvertisingAttributionReportEndpoint", AppLovinAdvertisingAttributionEndpoint);
+            }
+            else
+            {
+                PlistElement attributionReportEndPoint;
+                plist.root.values.TryGetValue("NSAdvertisingAttributionReportEndpoint", out attributionReportEndPoint);
+
+                // Check if we had previously set the attribution endpoint and un-set it.
+                if (attributionReportEndPoint != null && AppLovinAdvertisingAttributionEndpoint.Equals(attributionReportEndPoint.AsString()))
+                {
+                    plist.root.values.Remove("NSAdvertisingAttributionReportEndpoint");
+                }
+            }
         }
 
 #if UNITY_2018_2_OR_NEWER
@@ -493,6 +514,25 @@ namespace AppLovinMax.Scripts.Editor
                 MaxSdkLogger.UserDebug("Removing NSAllowsArbitraryLoadsInWebContent");
                 atsRootDict.Remove("NSAllowsArbitraryLoadsInWebContent");
             }
+        }
+
+        private static void AddSnapAppStoreAppIdIfNeeded(PlistDocument plist)
+        {
+            var snapDependencyPath = Path.Combine(PluginMediationDirectory, "Snap/Editor/Dependencies.xml");
+            if (!File.Exists(snapDependencyPath)) return;
+
+            // App Store App ID is only needed for iOS versions 2.0.0.0 or newer.
+            var currentVersion = AppLovinIntegrationManager.GetCurrentVersions(snapDependencyPath);
+            var iosVersionComparison = MaxSdkUtils.CompareVersions(currentVersion.Ios, AppLovinSettings.SnapAppStoreAppIdMinVersion);
+            if (iosVersionComparison == MaxSdkUtils.VersionComparisonResult.Lesser) return;
+
+            if (AppLovinSettings.Instance.SnapAppStoreAppId <= 0)
+            {
+                MaxSdkLogger.UserError("Snap App Store App ID is not set. Please enter a valid App ID within the AppLovin Integration Manager window.");
+                return;
+            }
+
+            plist.root.SetInteger("SCAppStoreAppID", AppLovinSettings.Instance.SnapAppStoreAppId);
         }
 
         private static bool ShouldEmbedSnapSdk()
