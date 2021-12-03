@@ -244,7 +244,10 @@ public class ApplovinManager : MonoBehaviour
         }
         else
         {
-            CloseNoAds();
+            if (AppsFlyerObjectScript.Instance.Pro_Version != ProVersionStatus.True)
+            {
+                CloseNoAds();
+            }            
         }
     }
 }

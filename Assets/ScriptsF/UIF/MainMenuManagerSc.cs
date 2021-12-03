@@ -133,6 +133,8 @@ public class MainMenuManagerSc : MonoBehaviour
 
         _bannerForProVersion.SetActive(true);
         _cancelProVersionButton.SetActive(true);
+        //
+        _subscriptionScreen.SetActive(false);
     }
 
     public void CloseProVersionUI()
