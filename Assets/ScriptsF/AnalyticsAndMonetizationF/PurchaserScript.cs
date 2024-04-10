@@ -223,7 +223,7 @@ public class PurchaserScript : MonoBehaviour, IStoreListener
         m_AppleExtensions1 = extensions.GetExtension<IAppleExtensions>();
         m_GoogleExtensions1 = extensions.GetExtension<IGooglePlayStoreExtensions>();
 
-        m_GoogleExtensions1?.SetDeferredPurchaseListener(OnPurchaseDeferred);
+        // m_GoogleExtensions1?.SetDeferredPurchaseListener(OnPurchaseDeferred);
 
         Dictionary<string, string> dict = m_AppleExtensions1.GetIntroductoryPriceDictionary();
 
@@ -273,6 +273,11 @@ public class PurchaserScript : MonoBehaviour, IStoreListener
 
         _isSubscriptionAvailable = false;
         //
+    }
+
+    public void OnInitializeFailed(InitializationFailureReason error, string message)
+    {
+        throw new NotImplementedException();
     }
 
     public PurchaseProcessingResult ProcessPurchase(PurchaseEventArgs args)
