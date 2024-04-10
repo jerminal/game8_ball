@@ -98,12 +98,12 @@ public class MainMenuManagerSc : MonoBehaviour
         //Buyer.m_OnSuccessfulPurchase.AddListener(delegate { SetUIElementsForCurrentCarItem(m_currentScrollSnapItemIndex); });
         //Buyer.m_OnUnSuccessfulPurchase.AddListener(SetMoneyPopUp);
 
-        if (AppsFlyerObjectScript.Instance.Pro_Version == ProVersionStatus.True)
-        {
-            SetProVersionUI();
-        }
+        // if (AppsFlyerObjectScript.Instance.Pro_Version == ProVersionStatus.True)
+        // {
+        //     SetProVersionUI();
+        // }
 
-        AppsFlyerObjectScript.Instance._OnProVersionPurchased.AddListener(SetProVersionUI);
+        // AppsFlyerObjectScript.Instance._OnProVersionPurchased.AddListener(SetProVersionUI);
         // PurchaserScript.Instance.subscriptionAvailability.AddListener(SetPremiumVersionUI);
     }
 
@@ -114,7 +114,7 @@ public class MainMenuManagerSc : MonoBehaviour
         //Buyer.m_OnSuccessfulPurchase.RemoveListener(delegate { SetUIElementsForCurrentCarItem(m_currentScrollSnapItemIndex); });
         //Buyer.m_OnUnSuccessfulPurchase.RemoveListener(SetMoneyPopUp);
 
-        AppsFlyerObjectScript.Instance._OnProVersionPurchased.RemoveListener(SetProVersionUI);
+        // AppsFlyerObjectScript.Instance._OnProVersionPurchased.RemoveListener(SetProVersionUI);
         // PurchaserScript.Instance.subscriptionAvailability.RemoveListener(SetPremiumVersionUI);
     }
 
@@ -164,7 +164,7 @@ public class MainMenuManagerSc : MonoBehaviour
 
     public void CancelProVersionOkButton()
     {
-        AppsFlyerObjectScript.Instance.CancelProVersion();
+        // AppsFlyerObjectScript.Instance.CancelProVersion();
         CloseProVersionUI();
 
         _cancelProVersionScreen.SetActive(false);
@@ -172,10 +172,10 @@ public class MainMenuManagerSc : MonoBehaviour
 
     private void SetPremiumVersionUI(bool isEnabled)
     {
-        if (!isEnabled && AppsFlyerObjectScript.Instance.Pro_Version == ProVersionStatus.True)
-        {
-            return;
-        }
+        // if (!isEnabled && AppsFlyerObjectScript.Instance.Pro_Version == ProVersionStatus.True)
+        // {
+        //     return;
+        // }
 
         //_bannerForPremiumVersion.SetActive(isEnabled);
         _subscriptionScreen.SetActive(!isEnabled);
@@ -195,14 +195,14 @@ public class MainMenuManagerSc : MonoBehaviour
 
     public void ContactUsButton()
     {
-        if (AppsFlyerObjectScript.Instance.Pro_Version == ProVersionStatus.True)
-        {
-            Application.OpenURL("mailto:support@roll-a-ball-race.com");
-        }
-        else
-        {
+        // if (AppsFlyerObjectScript.Instance.Pro_Version == ProVersionStatus.True)
+        // {
+        //     Application.OpenURL("mailto:support@roll-a-ball-race.com");
+        // }
+        // else
+        // {
             Application.OpenURL("mailto:inform@hesperus.ltd");
-        }
+        // }
     }
 
     public void PrivacyPolicyBtn()

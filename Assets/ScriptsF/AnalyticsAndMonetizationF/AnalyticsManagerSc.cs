@@ -37,12 +37,12 @@ public class AnalyticsManagerSc : MonoBehaviour
         InitializeFirebase();
         //TenjinConnect();
 
-        AppsFlyerObjectScript.Instance._OnLogAnalyticsEvent.AddListener(LogEventFromAF);
+        // AppsFlyerObjectScript.Instance._OnLogAnalyticsEvent.AddListener(LogEventFromAF);
     }
 
     private void OnDestroy()
     {
-        AppsFlyerObjectScript.Instance._OnLogAnalyticsEvent.RemoveListener(LogEventFromAF);
+        // AppsFlyerObjectScript.Instance._OnLogAnalyticsEvent.RemoveListener(LogEventFromAF);
     }
 
     //void OnApplicationPause(bool pauseStatus)

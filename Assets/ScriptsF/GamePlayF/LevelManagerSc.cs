@@ -71,16 +71,16 @@ public class LevelManagerSc : MonoBehaviour
     private void Start()
     {
         m_OnLevelCompleted.AddListener(OnLevelCompleted);
-        AppsFlyerObjectScript.Instance._OnProVersionPurchased.AddListener(OpenAllLevels);
-        AppsFlyerObjectScript.Instance._OnProVersionCanceled.AddListener(CloseLevels);
+        // AppsFlyerObjectScript.Instance._OnProVersionPurchased.AddListener(OpenAllLevels);
+        // AppsFlyerObjectScript.Instance._OnProVersionCanceled.AddListener(CloseLevels);
         // PurchaserScript.Instance.subscriptionAvailability.AddListener(SwitchLevelsAvailability);
     }
 
     private void OnDestroy()
     {
         m_OnLevelCompleted.RemoveListener(OnLevelCompleted);
-        AppsFlyerObjectScript.Instance._OnProVersionPurchased.RemoveListener(OpenAllLevels);
-        AppsFlyerObjectScript.Instance._OnProVersionCanceled.RemoveListener(CloseLevels);
+        // AppsFlyerObjectScript.Instance._OnProVersionPurchased.RemoveListener(OpenAllLevels);
+        // AppsFlyerObjectScript.Instance._OnProVersionCanceled.RemoveListener(CloseLevels);
         // PurchaserScript.Instance.subscriptionAvailability.RemoveListener(SwitchLevelsAvailability);
     }
 
