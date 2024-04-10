@@ -103,7 +103,7 @@ public class AnalyticsManagerSc : MonoBehaviour
         //Debug.Log("Event was logged: " + eventName);
         // FirebaseAnalytics.LogEvent(eventName);
         // FB.LogAppEvent(eventName);
-        AppMetrica.Instance.ReportEvent(eventName);
+        // AppMetrica.Instance.ReportEvent(eventName);
         //tenjinInstance.SendEvent(eventName);
         AppsFlyer.sendEvent(eventName, new Dictionary<string, string>());
     }
@@ -115,7 +115,7 @@ public class AnalyticsManagerSc : MonoBehaviour
 
         // FirebaseAnalytics.LogEvent(eventName, eventKey, eventValue);
         // FB.LogAppEvent(eventName, null, parameters);
-        AppMetrica.Instance.ReportEvent(eventName, parameters);
+        // AppMetrica.Instance.ReportEvent(eventName, parameters);
         //tenjinInstance.SendEvent(eventName, eventValue.ToString());
         AppsFlyer.sendEvent(eventName + "_" + eventKey + "_" + eventValue, new Dictionary<string, string>());
     }
@@ -124,7 +124,7 @@ public class AnalyticsManagerSc : MonoBehaviour
     {
         // FB.LogPurchase(price, currency);
         // FirebaseAnalytics.LogEvent(FirebaseAnalytics.EventPurchase);
-        AppMetrica.Instance.ReportEvent("Purchased");
+        // AppMetrica.Instance.ReportEvent("Purchased");
 
         Dictionary<string, string> eventValues = new Dictionary<string, string>();
         eventValues.Add(AFInAppEvents.CURRENCY, currency);
@@ -138,7 +138,7 @@ public class AnalyticsManagerSc : MonoBehaviour
     {
         // FB.LogAppEvent("StartTrial");
         // FirebaseAnalytics.LogEvent("StartTrial");
-        AppMetrica.Instance.ReportEvent("StartTrial");
+        // AppMetrica.Instance.ReportEvent("StartTrial");
 
         //AppsFlyer.sendEvent("af_start_trial", new Dictionary<string, string>());
     }
