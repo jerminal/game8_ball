@@ -104,7 +104,7 @@ public class MainMenuManagerSc : MonoBehaviour
         }
 
         AppsFlyerObjectScript.Instance._OnProVersionPurchased.AddListener(SetProVersionUI);
-        PurchaserScript.Instance.subscriptionAvailability.AddListener(SetPremiumVersionUI);
+        // PurchaserScript.Instance.subscriptionAvailability.AddListener(SetPremiumVersionUI);
     }
 
     private void OnDestroy()
@@ -115,7 +115,7 @@ public class MainMenuManagerSc : MonoBehaviour
         //Buyer.m_OnUnSuccessfulPurchase.RemoveListener(SetMoneyPopUp);
 
         AppsFlyerObjectScript.Instance._OnProVersionPurchased.RemoveListener(SetProVersionUI);
-        PurchaserScript.Instance.subscriptionAvailability.RemoveListener(SetPremiumVersionUI);
+        // PurchaserScript.Instance.subscriptionAvailability.RemoveListener(SetPremiumVersionUI);
     }
 
     public void CloseProVersionPreview()
@@ -183,14 +183,14 @@ public class MainMenuManagerSc : MonoBehaviour
 
     public void BuySubscription()
     {
-        PurchaserScript.Instance.BuySubscription();
+        // PurchaserScript.Instance.BuySubscription();
     }
 
     public void RestorePurchasesBtn()
     {
         //AudioEngineScript.Instance.PlayButtonSound();
 
-        PurchaserScript.Instance.RestorePurchases();
+        // PurchaserScript.Instance.RestorePurchases();
     }
 
     public void ContactUsButton()

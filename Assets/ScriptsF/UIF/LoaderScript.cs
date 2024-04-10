@@ -9,20 +9,20 @@ public class LoaderScript : MonoBehaviour
     void Start()
     {
         AppsFlyerObjectScript.Instance._OnDataReceived.AddListener(SwitchOff);
-        PurchaserScript.Instance._OnDataReceived.AddListener(SwitchOff);
+        // PurchaserScript.Instance._OnDataReceived.AddListener(SwitchOff);
     }
 
     private void OnDestroy()
     {
         AppsFlyerObjectScript.Instance._OnDataReceived.RemoveListener(SwitchOff);
-        PurchaserScript.Instance._OnDataReceived.RemoveListener(SwitchOff);
+        // PurchaserScript.Instance._OnDataReceived.RemoveListener(SwitchOff);
     }
 
     private void SwitchOff()
     {
         _counter++;
 
-        if (_counter == 2)
+        if (_counter == 1)
         {
             StartCoroutine(SwitchOffCor());
         }
