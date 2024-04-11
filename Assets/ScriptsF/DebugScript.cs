@@ -15,8 +15,7 @@ public class DebugScript : MonoBehaviour
 
     private void Update()
     {
-        _text.text = "AF: ConvData - " + AppsFlyerObjectScript.Instance.convData + ", DevKey - " + AppsFlyerObjectScript.Instance.devKey +
-            ";   Purchaser: " + PurchaserScript.Instance.initData;
+        // _text.text = "AF: ConvData - " + AppsFlyerObjectScript.Instance.convData + ", DevKey - " + AppsFlyerObjectScript.Instance.devKey + ";   Purchaser: " + PurchaserScript.Instance.initData;
     }
 
     //private void Start()

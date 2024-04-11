@@ -1,8 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using Firebase.Analytics;
-using Facebook.Unity;
 using System;
 using System.Globalization;
 using AppsFlyerSDK;
@@ -39,12 +37,12 @@ public class AnalyticsManagerSc : MonoBehaviour
         InitializeFirebase();
         //TenjinConnect();
 
-        AppsFlyerObjectScript.Instance._OnLogAnalyticsEvent.AddListener(LogEventFromAF);
+        // AppsFlyerObjectScript.Instance._OnLogAnalyticsEvent.AddListener(LogEventFromAF);
     }
 
     private void OnDestroy()
     {
-        AppsFlyerObjectScript.Instance._OnLogAnalyticsEvent.RemoveListener(LogEventFromAF);
+        // AppsFlyerObjectScript.Instance._OnLogAnalyticsEvent.RemoveListener(LogEventFromAF);
     }
 
     //void OnApplicationPause(bool pauseStatus)
@@ -57,39 +55,39 @@ public class AnalyticsManagerSc : MonoBehaviour
 
     private static void InitializeFirebase()
     {
-        Firebase.FirebaseApp.CheckAndFixDependenciesAsync().ContinueWith(task =>
-        {
-            var dependencyStatus = task.Result;
-            if (dependencyStatus == Firebase.DependencyStatus.Available)
-            {
-                // Create and hold a reference to your FirebaseApp,
-                // where app is a Firebase.FirebaseApp property of your application class.
-                var app = Firebase.FirebaseApp.DefaultInstance;
-
-                // Set a flag here to indicate whether Firebase is ready to use by your app.
-            }
-            else
-            {
-                UnityEngine.Debug.LogError(System.String.Format(
-                  "Could not resolve all Firebase dependencies: {0}", dependencyStatus));
-                // Firebase Unity SDK is not safe to use here.
-            }
-        });
+        // Firebase.FirebaseApp.CheckAndFixDependenciesAsync().ContinueWith(task =>
+        // {
+        //     var dependencyStatus = task.Result;
+        //     if (dependencyStatus == Firebase.DependencyStatus.Available)
+        //     {
+        //         // Create and hold a reference to your FirebaseApp,
+        //         // where app is a Firebase.FirebaseApp property of your application class.
+        //         var app = Firebase.FirebaseApp.DefaultInstance;
+        //
+        //         // Set a flag here to indicate whether Firebase is ready to use by your app.
+        //     }
+        //     else
+        //     {
+        //         UnityEngine.Debug.LogError(System.String.Format(
+        //           "Could not resolve all Firebase dependencies: {0}", dependencyStatus));
+        //         // Firebase Unity SDK is not safe to use here.
+        //     }
+        // });
     }
 
     private void InitializeFacebook()
     {
-        if (FB.IsInitialized)
-        {
-            FB.ActivateApp();
-        }
-        else
-        {
-            FB.Init(() =>
-            {
-                FB.ActivateApp();
-            });
-        }
+        // if (FB.IsInitialized)
+        // {
+        //     FB.ActivateApp();
+        // }
+        // else
+        // {
+        //     FB.Init(() =>
+        //     {
+        //         FB.ActivateApp();
+        //     });
+        // }
     }
 
     //public void TenjinConnect()
@@ -103,9 +101,9 @@ public class AnalyticsManagerSc : MonoBehaviour
     public void LogEvent(string eventName)
     {
         //Debug.Log("Event was logged: " + eventName);
-        FirebaseAnalytics.LogEvent(eventName);
-        FB.LogAppEvent(eventName);
-        AppMetrica.Instance.ReportEvent(eventName);
+        // FirebaseAnalytics.LogEvent(eventName);
+        // FB.LogAppEvent(eventName);
+        // AppMetrica.Instance.ReportEvent(eventName);
         //tenjinInstance.SendEvent(eventName);
         AppsFlyer.sendEvent(eventName, new Dictionary<string, string>());
     }
@@ -115,18 +113,18 @@ public class AnalyticsManagerSc : MonoBehaviour
         var parameters = new Dictionary<string, object>();
         parameters[eventKey] = eventValue;
 
-        FirebaseAnalytics.LogEvent(eventName, eventKey, eventValue);
-        FB.LogAppEvent(eventName, null, parameters);
-        AppMetrica.Instance.ReportEvent(eventName, parameters);
+        // FirebaseAnalytics.LogEvent(eventName, eventKey, eventValue);
+        // FB.LogAppEvent(eventName, null, parameters);
+        // AppMetrica.Instance.ReportEvent(eventName, parameters);
         //tenjinInstance.SendEvent(eventName, eventValue.ToString());
         AppsFlyer.sendEvent(eventName + "_" + eventKey + "_" + eventValue, new Dictionary<string, string>());
     }
 
     public void LogEventPurchase(float price, string currency)
     {
-        FB.LogPurchase(price, currency);
-        FirebaseAnalytics.LogEvent(FirebaseAnalytics.EventPurchase);
-        AppMetrica.Instance.ReportEvent("Purchased");
+        // FB.LogPurchase(price, currency);
+        // FirebaseAnalytics.LogEvent(FirebaseAnalytics.EventPurchase);
+        // AppMetrica.Instance.ReportEvent("Purchased");
 
         Dictionary<string, string> eventValues = new Dictionary<string, string>();
         eventValues.Add(AFInAppEvents.CURRENCY, currency);
@@ -138,9 +136,9 @@ public class AnalyticsManagerSc : MonoBehaviour
 
     public void LogEventStartTrial()
     {
-        FB.LogAppEvent("StartTrial");
-        FirebaseAnalytics.LogEvent("StartTrial");
-        AppMetrica.Instance.ReportEvent("StartTrial");
+        // FB.LogAppEvent("StartTrial");
+        // FirebaseAnalytics.LogEvent("StartTrial");
+        // AppMetrica.Instance.ReportEvent("StartTrial");
 
         //AppsFlyer.sendEvent("af_start_trial", new Dictionary<string, string>());
     }

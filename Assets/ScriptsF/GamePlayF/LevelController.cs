@@ -111,10 +111,10 @@ public class LevelController : MonoBehaviour
     {
         AttemptCounter++;
         
-        if (LevelManagerSc.Instance.GetCurrentLevelNumber() != 1 && AttemptCounter > 2)
-        {
-            ApplovinManager.Instance.ShowInterstitial();
-        }
+        // if (LevelManagerSc.Instance.GetCurrentLevelNumber() != 1 && AttemptCounter > 2)
+        // {
+        //     ApplovinManager.Instance.ShowInterstitial();
+        // }
 
         m_player.transform.position = m_currentCheckPoint.position;
         m_player.transform.rotation = m_currentCheckPoint.rotation;
