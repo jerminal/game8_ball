@@ -7,12 +7,12 @@ public class ProVersionServerRequester : MonoBehaviour
 {
     private void Start()
     {
-        AppsFlyerObjectScript.Instance._OnProVersionCanceled.AddListener(ProVersionCancelRequest);
+        // AppsFlyerObjectScript.Instance._OnProVersionCanceled.AddListener(ProVersionCancelRequest);
     }
 
     private void OnDestroy()
     {
-        AppsFlyerObjectScript.Instance._OnProVersionCanceled.RemoveListener(ProVersionCancelRequest);
+        // AppsFlyerObjectScript.Instance._OnProVersionCanceled.RemoveListener(ProVersionCancelRequest);
     }
 
     public void ProVersionCancelRequest()
@@ -25,7 +25,7 @@ public class ProVersionServerRequester : MonoBehaviour
     IEnumerator ProVersionCancelPostRequest(string url)
     {
         WWWForm form = new WWWForm();
-        form.AddField("subscription_id", AppsFlyerObjectScript.Instance.Subscription_Id);
+        // form.AddField("subscription_id", AppsFlyerObjectScript.Instance.Subscription_Id);
 
         UnityWebRequest uwr = UnityWebRequest.Post(url, form);
         yield return uwr.SendWebRequest();

@@ -8,14 +8,16 @@ public class LoaderScript : MonoBehaviour
 
     void Start()
     {
-        AppsFlyerObjectScript.Instance._OnDataReceived.AddListener(SwitchOff);
-        PurchaserScript.Instance._OnDataReceived.AddListener(SwitchOff);
+        // AppsFlyerObjectScript.Instance._OnDataReceived.AddListener(SwitchOff);
+        // PurchaserScript.Instance._OnDataReceived.AddListener(SwitchOff);
+        
+        StartCoroutine(SwitchOffCor());
     }
 
     private void OnDestroy()
     {
-        AppsFlyerObjectScript.Instance._OnDataReceived.RemoveListener(SwitchOff);
-        PurchaserScript.Instance._OnDataReceived.RemoveListener(SwitchOff);
+        // AppsFlyerObjectScript.Instance._OnDataReceived.RemoveListener(SwitchOff);
+        // PurchaserScript.Instance._OnDataReceived.RemoveListener(SwitchOff);
     }
 
     private void SwitchOff()
