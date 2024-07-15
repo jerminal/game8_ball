@@ -65,7 +65,7 @@ public class Mine : MonoBehaviour
         m_circleCollider2D.enabled = true;
 
         List<Collider2D> results = new List<Collider2D>();
-        m_circleCollider2D.OverlapCollider(new ContactFilter2D(), results);
+        m_circleCollider2D.Overlap(new ContactFilter2D(), results);
 
         Rigidbody2D rigidbody2D;
         Vector2 targetRadius;
