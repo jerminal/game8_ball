@@ -31,6 +31,7 @@ SpriteAtlas:
       m_CrunchedCompression: 0
       m_AllowsAlphaSplitting: 1
       m_Overridden: 1
+      m_IgnorePlatformSupport: 0
       m_AndroidETC2FallbackOverride: 0
       m_ForceMaximumCompressionQuality_BC6H_BC7: 0
     - serializedVersion: 3
@@ -43,6 +44,7 @@ SpriteAtlas:
       m_CrunchedCompression: 0
       m_AllowsAlphaSplitting: 0
       m_Overridden: 1
+      m_IgnorePlatformSupport: 0
       m_AndroidETC2FallbackOverride: 0
       m_ForceMaximumCompressionQuality_BC6H_BC7: 0
     packingSettings:
@@ -52,15 +54,58 @@ SpriteAtlas:
       allowAlphaSplitting: 0
       enableRotation: 1
       enableTightPacking: 0
+      enableAlphaDilation: 0
     secondaryTextureSettings: {}
     variantMultiplier: 1
     packables:
     - {fileID: 102900000, guid: a27f0b8b37a4a66469daa1ca1ac12fdb, type: 3}
     - {fileID: 102900000, guid: 04afb21fbe80b4a4d998dfc483f30f01, type: 3}
-    totalSpriteSurfaceArea: 12351365
     bindAsDefault: 1
     isAtlasV2: 0
     cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - f154f7205866b0c4fa852fda5e412075: 21300000
+    - 630e22e0b7941834586f39866b99a19b: 21300000
+    - f89ad8f024b653b459970d9c375f8e3a: 21300000
+    - e784a941aded6284f8b137a9f976cd65: 21300000
+    - c212d0d1385ac5e4189f465ff2a1b9f7: 21300000
+    - 27fba3e16a1988149ae198c8b68ac6a3: 21300000
+    - 2d7674e15c15be447ba7dc5df4dfcac8: 21300000
+    - b242d7a2ddd121945958bf39af91d26f: 21300000
+    - 6cfea8739d1433340aa61597e52c6fb2: 21300000
+    - cb947dc41af98d342969f505b93368c7: 21300000
+    - 382caa550f426bc47ba48600d6733d47: 21300000
+    - 3a9366a5a598fa946aa55b18c952abec: 21300000
+    - 14b5f9a5d4190c649a800f2d6ccfc3d1: 21300000
+    - 8da86ea5e7716b74a8b7f44687e7a4e6: 21300000
+    - 659651e5a9f59fc4bb8e2d36dc25d942: 21300000
+    - 1c33f696ed174b34aa0726ab5540f02a: 21300000
+    - 3d8e51b6508914245b8b096bf7a297cc: 21300000
+    - 20aa33d6c2d269b44b287d4f2f8a2a18: 21300000
+    - 5eed0b5764f533e43bb16339780bef38: 21300000
+    - 7519bf77f87b956429730e3a661379c9: 21300000
+    - 0c376048d450b1b40a44981c77ba67e0: 21300000
+    - f9aaf64830faeb2498d1b50fe97b075a: 21300000
+    - 0f229b68572c1584fafeed50675d7a2d: 21300000
+    - 8a129588373192447812ebfd9df4904b: 21300000
+    - dcc7f01a6cc13c2448971956e2cc4f61: 21300000
+    - b6ef2c5a20fb5664ca8ea252dff4b8a0: 21300000
+    - 425838aa02def4346a14e1571dc09f57: 21300000
+    - 76cdf3eac209f3f4ea6fe9e6009c5964: 21300000
+    - f61e770c6c7f94b4c9f7338bad13f39e: 21300000
+    - 8180aa1cb5e769246a06789a31220106: 21300000
+    - c017175cdcf2ae145ad3d03a64b92733: 21300000
+    - 19e93c5ca12e2af42bfa9bdbac397f38: 21300000
+    - af56b18cbfea3eb49adae9c73b4763fe: 21300000
+    - 338eaefca9c437e4d92343c5c17b4c46: 21300000
+    - f981a97e15718704db0ec6c764b016d1: 21300000
+    - c408cdae3447069408efcf1afc13cb8f: 21300000
+    - fcfaacde230407f40859040fe7b1bda1: 21300000
+    - d3ed1dfe81c6c9b41b7629ed8f90155e: 21300000
+    - 9a5bc0bf0638ea54fbb98e2575940708: 21300000
+    - ad8de8bf28601ab4db7d65d9a9fb327f: 21300000
+    - 85ebbcdf962c5094eb58136e1bab35c9: 21300000
+    - af39afdfdcea5214fa6526dcbc0aacda: 21300000
   m_MasterAtlas: {fileID: 0}
   m_PackedSprites:
   - {fileID: 21300000, guid: f154f7205866b0c4fa852fda5e412075, type: 3}
