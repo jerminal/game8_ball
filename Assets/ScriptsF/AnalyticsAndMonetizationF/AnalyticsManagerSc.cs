@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using System;
 using System.Globalization;
-using AppsFlyerSDK;
+//using AppsFlyerSDK;
 
 public class AnalyticsManagerSc : MonoBehaviour
 {
@@ -105,7 +105,7 @@ public class AnalyticsManagerSc : MonoBehaviour
         // FB.LogAppEvent(eventName);
         // AppMetrica.Instance.ReportEvent(eventName);
         //tenjinInstance.SendEvent(eventName);
-        AppsFlyer.sendEvent(eventName, new Dictionary<string, string>());
+        //AppsFlyer.sendEvent(eventName, new Dictionary<string, string>());
     }
 
     public void LogEventWithPropertyInt(string eventName, string eventKey, int eventValue)
@@ -117,7 +117,7 @@ public class AnalyticsManagerSc : MonoBehaviour
         // FB.LogAppEvent(eventName, null, parameters);
         // AppMetrica.Instance.ReportEvent(eventName, parameters);
         //tenjinInstance.SendEvent(eventName, eventValue.ToString());
-        AppsFlyer.sendEvent(eventName + "_" + eventKey + "_" + eventValue, new Dictionary<string, string>());
+        //AppsFlyer.sendEvent(eventName + "_" + eventKey + "_" + eventValue, new Dictionary<string, string>());
     }
 
     public void LogEventPurchase(float price, string currency)
@@ -127,11 +127,11 @@ public class AnalyticsManagerSc : MonoBehaviour
         // AppMetrica.Instance.ReportEvent("Purchased");
 
         Dictionary<string, string> eventValues = new Dictionary<string, string>();
-        eventValues.Add(AFInAppEvents.CURRENCY, currency);
-        eventValues.Add(AFInAppEvents.REVENUE, price.ToString());
+        //eventValues.Add(AFInAppEvents.CURRENCY, currency);
+        //eventValues.Add(AFInAppEvents.REVENUE, price.ToString());
         //eventValues.Add("af_quantity", "1");
         //AppsFlyer.sendEvent(AFInAppEvents.PURCHASE, eventValues);
-        AppsFlyer.sendEvent(AFInAppEvents.PURCHASE, new Dictionary<string, string>());
+        //AppsFlyer.sendEvent(AFInAppEvents.PURCHASE, new Dictionary<string, string>());
     }
 
     public void LogEventStartTrial()
