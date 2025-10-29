@@ -68,7 +68,7 @@ public class Bot : MonoBehaviour
             return;
         }
 
-        if (m_rigidbody2D.velocity.magnitude < m_maxInactionSpeed)
+        if (m_rigidbody2D.linearVelocity.magnitude < m_maxInactionSpeed)
         {
             m_timer += Time.deltaTime;
 

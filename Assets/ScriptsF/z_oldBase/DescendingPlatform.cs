@@ -20,6 +20,6 @@ public class DescendingPlatform : MonoBehaviour
     private void OnCollisionExit2D(Collision2D collision)
     {
         m_rigidbody2D.bodyType = RigidbodyType2D.Kinematic;
-        m_rigidbody2D.velocity = Vector2.zero;
+        m_rigidbody2D.linearVelocity = Vector2.zero;
     }
 }

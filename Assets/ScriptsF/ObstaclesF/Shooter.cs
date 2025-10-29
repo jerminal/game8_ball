@@ -19,7 +19,7 @@ public class Shooter : MonoBehaviour
             m_timer = 0;
 
             m_currentBullet = Instantiate(m_bullet, transform.position, transform.rotation);
-            m_currentBullet.GetComponent<Rigidbody>().velocity = m_currentBullet.transform.forward * m_bulletSpeed;
+            m_currentBullet.GetComponent<Rigidbody>().linearVelocity = m_currentBullet.transform.forward * m_bulletSpeed;
             Destroy(m_currentBullet, 10);
         }
     }

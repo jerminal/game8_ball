@@ -26,7 +26,7 @@ public class CameraController : MonoBehaviour
     private void FixedUpdate()
     {
         m_cinemachineOrbitalTransposer.m_RecenterToTargetHeading.m_RecenteringTime =
-            m_multiplierForCameraReaction / Mathf.Clamp(m_playerRigidbody.velocity.magnitude, 0.00001f, 10f);
+            m_multiplierForCameraReaction / Mathf.Clamp(m_playerRigidbody.linearVelocity.magnitude, 0.00001f, 10f);
 
         //Debug.Log(m_playerRigidbody.velocity.magnitude);
     }

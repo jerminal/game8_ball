@@ -119,7 +119,7 @@ public class LevelController : MonoBehaviour
         m_player.transform.position = m_currentCheckPoint.position;
         m_player.transform.rotation = m_currentCheckPoint.rotation;
 
-        m_playerRigidbody.velocity = Vector3.zero;
+        m_playerRigidbody.linearVelocity = Vector3.zero;
         m_playerRigidbody.angularVelocity = Vector3.zero;
 
         StartCoroutine(SetXAxis());        
